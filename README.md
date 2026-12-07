@@ -29,6 +29,31 @@ Jogo online multiplayer de perguntas de **sim ou não**. Um jogador de futebol �
 - **Revelação com foto**: no fim da partida, o jogador secreto aparece com nome, país, posição, época e uma foto.
 - Sem banco de dados: o estado das salas fica em memória no servidor.
 
+## Rodar em qualquer lugar
+
+### Docker (recomendado para portabilidade)
+
+Com o Docker instalado, o jogo roda igual em Windows, Linux, macOS ou num servidor:
+
+```bash
+docker build -t acertadores .
+docker run --rm -p 3000:3000 acertadores
+```
+
+Ou, com Docker Compose:
+
+```bash
+docker compose up -d
+```
+
+Abra `http://localhost:3000`. A imagem já inclui as 155 fotos e usa a variável `PORT` para escolher a porta.
+
+### Publicar online
+
+- **Render**: o `render.yaml` já está pronto. No painel da Render, escolha **New → Blueprint**, conecte este repositório do GitHub e confirme. A Render define a porta via `PORT` e dá um endereço público `https://...onrender.com`. No plano free, o serviço hiberna após um tempo sem acesso e demora alguns segundos para acordar.
+- **Railway / Fly.io / VPS**: qualquer serviço que rode Node.js 18+ e aceite WebSockets funciona. Use `npm start` ou o `Dockerfile`.
+- **Túnel temporário** (sem conta, enquanto o seu PC estiver ligado): rode o app localmente e use `cloudflared tunnel --url http://localhost:3000` ou `ngrok http 3000`. O link público funciona de qualquer lugar, mas muda quando o túnel reinicia.
+
 ## Rodar localmente
 
 Requisitos: **Node.js 18+**.
@@ -38,13 +63,7 @@ npm install
 npm start
 ```
 
-Abra [http://localhost:3000](http://localhost:3000). O terminal também mostra o endereço da sua rede local, útil para jogar com quem está no mesmo Wi-Fi.
-
-Para jogar em redes diferentes:
-
-- **Deploy na Render**: o arquivo `render.yaml` já está pronto. Suba o repositório no GitHub, crie um Web Service na Render apontando para ele ou use o Blueprint. A Render define a porta automaticamente via `PORT`.
-- **Túnel rápido**: rode o app localmente e use algo como `ngrok http 3000` (ou Cloudflare Tunnel) para gerar um link público.
-- Qualquer serviço que rode Node.js e suporte WebSockets funciona (Railway, Fly.io, VPS etc.).
+Abra [http://localhost:3000](http://localhost:3000). O terminal também mostra o endereço da sua rede local, útil para jogar com quem está no mesmo Wi-Fi. Para publicar online, veja [Rodar em qualquer lugar](#rodar-em-qualquer-lugar).
 
 ## Estrutura
 
@@ -61,6 +80,8 @@ acertadores/
 │   ├── app.js             # cliente em tempo real
 │   └── photos/            # fotos usadas na revelação
 ├── tests/simulate.js      # simulação automatizada de uma partida
+├── Dockerfile             # imagem para rodar em qualquer máquina
+├── compose.yaml           # atalho com docker compose
 ├── render.yaml
 └── package.json
 ```
