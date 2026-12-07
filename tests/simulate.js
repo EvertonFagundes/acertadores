@@ -87,13 +87,11 @@ async function main() {
   const guest = guests[0];
   guest.errors.length = 0;
   guest.socket.emit('set_mode', { mode: 'presencial' });
-  await new Promise((resolve) => setTimeout(resolve, 150));
-  assert.ok(guest.errors.length > 0, 'only the host should change the game mode');
+  await waitFor(() => guest.errors.length > 0, 'only the host should change the game mode');
 
   host.errors.length = 0;
   host.socket.emit('set_mode', { mode: 'invalido' });
-  await new Promise((resolve) => setTimeout(resolve, 150));
-  assert.ok(host.errors.length > 0, 'an invalid game mode should be rejected');
+  await waitFor(() => host.errors.length > 0, 'an invalid game mode should be rejected');
 
   host.socket.emit('set_mode', { mode: 'presencial' });
   await waitFor(
@@ -115,8 +113,7 @@ async function main() {
 
   host.errors.length = 0;
   host.socket.emit('set_mode', { mode: 'presencial' });
-  await new Promise((resolve) => setTimeout(resolve, 150));
-  assert.ok(host.errors.length > 0, 'the mode should not change after the game starts');
+  await waitFor(() => host.errors.length > 0, 'the mode should not change after the game starts');
 
   const oracle = clients.find((client) => client.state.isOracle);
   assert.ok(oracle, 'there should be an oracle');
@@ -141,8 +138,7 @@ async function main() {
   const outsider = clients.find((client) => !client.state.isOracle && client !== firstGuesser);
   outsider.errors.length = 0;
   outsider.socket.emit('ask_question', { text: 'Posso perguntar fora da vez?' });
-  await new Promise((resolve) => setTimeout(resolve, 180));
-  assert.ok(outsider.errors.length > 0, 'server should reject out-of-turn questions');
+  await waitFor(() => outsider.errors.length > 0, 'server should reject out-of-turn questions');
 
   firstGuesser.socket.emit('ask_question', { text: 'Ele é brasileiro?' });
   await waitFor(
