@@ -4,6 +4,8 @@ Jogo online multiplayer de perguntas de **sim ou não**. Um jogador de futebol �
 
 > Um jogador secreto. Uma pessoa responde. Todos perguntam. Quem acertar primeiro vence.
 
+**Jogar agora:** https://acertadores.onrender.com
+
 ## Como funciona
 
 1. **Crie a sala** e compartilhe o código (ou o link) com os amigos. A sala aceita até 100 jogadores (um limite de segurança).
