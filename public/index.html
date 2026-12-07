@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07130d">
+  <meta name="description" content="Acertadores: jogo online de perguntas de sim ou não para descobrir o jogador de futebol secreto.">
+  <title>Acertadores — o jogo do jogador secreto</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <main id="app">
+    <!-- ═══════════ TELA INICIAL ═══════════ -->
+    <section id="screen-home" class="screen">
+      <div class="home-wrap">
+        <header class="hero">
+          <div class="logo-ball" aria-hidden="true">⚽</div>
+          <p class="kicker">Jogo online de sim ou não</p>
+          <h1 class="logo-title">ACERTA<span>DORES</span></h1>
+          <p class="tagline">
+            Um jogador de futebol secreto. Uma pessoa que conhece a resposta.
+            Todo mundo pergunta — só sim ou não. Quem acertar primeiro vence.
+          </p>
+        </header>
+
+        <div class="entry-grid">
+          <form id="create-form" class="panel entry-card" autocomplete="off">
+            <div class="card-head">
+              <span class="step">01</span>
+              <h2>Criar uma sala</h2>
+            </div>
+            <p class="muted">Você vira o anfitrião, recebe um código e chama a galera.</p>
+            <label class="field">
+              <span>Seu nome</span>
+              <input id="create-name" type="text" maxlength="18" required placeholder="Como quer ser chamado?">
+            </label>
+            <button class="btn btn-primary btn-block" type="submit">
+              Criar sala <span class="arrow">→</span>
+            </button>
+          </form>
+
+          <form id="join-form" class="panel entry-card" autocomplete="off">
+            <div class="card-head">
+              <span class="step">02</span>
+              <h2>Entrar em uma sala</h2>
+            </div>
+            <p class="muted">Recebeu um código de 5 caracteres? É por aqui.</p>
+            <label class="field">
+              <span>Seu nome</span>
+              <input id="join-name" type="text" maxlength="18" required placeholder="Como quer ser chamado?">
+            </label>
+            <label class="field">
+              <span>Código da sala</span>
+              <input id="join-code" type="text" maxlength="5" required placeholder="ABC12" spellcheck="false" autocapitalize="characters">
+            </label>
+            <button class="btn btn-primary btn-block" type="submit">
+              Entrar na sala <span class="arrow">→</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="home-footer">
+          <button class="text-btn" data-open-rules>Como jogar</button>
+          <span class="dot-sep">•</span>
+          <span class="muted small">Feito para jogar com amigos, de qualquer lugar.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ LOBBY ═══════════ -->
+    <section id="screen-lobby" class="screen" hidden>
+      <header class="topbar">
+        <div class="brand-small"><span class="brand-ball">⚽</span> ACERTADORES</div>
+        <div class="topbar-right">
+          <button id="lobby-leave" class="btn btn-ghost btn-sm" type="button">Sair</button>
+        </div>
+      </header>
+
+      <div class="lobby-wrap">
+        <div class="panel room-hero">
+          <div class="room-hero-copy">
+            <p class="eyebrow">Código da sala</p>
+            <div class="code-row">
+              <strong id="room-code-big" class="room-code">-----</strong>
+              <button id="copy-code" class="btn btn-soft btn-sm" type="button">Copiar código</button>
+            </div>
+            <p class="muted">Compartilhe o link abaixo. Quem abrir já entra na sala.</p>
+          </div>
+          <div class="invite-row">
+            <input id="invite-link" type="text" readonly aria-label="Link de convite">
+            <button id="copy-link" class="btn btn-primary btn-sm" type="button">Copiar link</button>
+          </div>
+        </div>
+
+        <div class="lobby-grid">
+          <div class="panel players-card">
+            <div class="section-head">
+              <h2>Na sala</h2>
+              <span id="lobby-count" class="count-pill">0/100</span>
+            </div>
+            <ul id="lobby-player-list" class="player-list"></ul>
+            <p id="lobby-count-hint" class="muted small">Mínimo de 2 jogadores para começar.</p>
+          </div>
+
+          <div class="panel start-card">
+            <div class="oracle-illustration" aria-hidden="true">
+              <span>🎲</span>
+            </div>
+            <h2>Pronto para o sorteio?</h2>
+            <p class="muted">
+              O sistema sorteia <strong>um Guardião do Segredo</strong> e um jogador de futebol secreto.
+              Só o Guardião vê quem é. Os outros precisam descobrir com perguntas de sim ou não.
+            </p>
+            <button id="start-game" class="btn btn-primary btn-block" type="button">Sortear e começar</button>
+            <p id="start-hint" class="muted small center">Aguardando mais jogadores…</p>
+            <p id="lobby-wait" class="muted center" hidden>Aguardando o anfitrião iniciar…</p>
+            <button class="text-btn" type="button" data-open-rules>Lembrar as regras</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ JOGO ═══════════ -->
+    <section id="screen-game" class="screen" hidden>
+      <header class="topbar">
+        <div class="brand-small"><span class="brand-ball">⚽</span> ACERTADORES</div>
+        <div class="topbar-right">
+          <span class="room-chip">Sala <strong id="game-code">-----</strong></span>
+          <span class="round-chip">Rodada <strong id="game-round">1</strong></span>
+          <button id="sound-toggle" class="icon-btn" type="button" title="Ligar/desligar som" aria-label="Ligar ou desligar som">🔊</button>
+          <button id="game-leave" class="btn btn-ghost btn-sm" type="button">Sair</button>
+        </div>
+      </header>
+
+      <div class="game-wrap">
+        <aside class="panel side-panel">
+          <div class="section-head">
+            <h2>Jogadores</h2>
+            <span id="game-count" class="count-pill"></span>
+          </div>
+          <ul id="game-player-list" class="player-list compact"></ul>
+          <div class="side-footer">
+            <button id="open-pool" class="btn btn-soft btn-sm btn-block" type="button">Ver banco de jogadores</button>
+            <button class="text-btn" type="button" data-open-rules>Como jogar</button>
+          </div>
+        </aside>
+
+        <div class="table-column">
+          <div id="role-banner" class="role-banner"></div>
+          <div id="secret-card" class="secret-card" hidden></div>
+          <div id="turn-banner" class="turn-banner"></div>
+
+          <div id="action-panel" class="action-panel"></div>
+
+          <div class="panel history-panel">
+            <div class="history-head">
+              <h2>Na mesa</h2>
+              <span class="live-dot"><span></span> ao vivo</span>
+            </div>
+            <div id="history" class="history" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toasts -->
+  <div id="toast-stack" class="toast-stack" aria-live="assertive"></div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close icon-btn" type="button" data-close aria-label="Fechar">✕</button>
+      <h2 id="modal-title"></h2>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <template id="rules-template">
+    <div class="rules">
+      <div class="rule-step">
+        <span class="rule-num">1</span>
+        <div>
+          <h3>Entre na sala</h3>
+          <p>O anfitrião cria a sala e manda o código ou o link. Não há limite de jogadores.</p>
+        </div>
+      </div>
+      <div class="rule-step">
+        <span class="rule-num">2</span>
+        <div>
+          <h3>O sorteio</h3>
+          <p>O jogo sorteia um <strong>Guardião do Segredo</strong> e um jogador de futebol secreto. Só o Guardião vê quem é.</p>
+        </div>
+      </div>
+      <div class="rule-step">
+        <span class="rule-num">3</span>
+        <div>
+          <h3>Perguntas de sim ou não</h3>
+          <p>Cada acertador, na sua vez, faz uma pergunta sobre o jogador secreto. O Guardião responde apenas <strong>Sim</strong> ou <strong>Não</strong>.</p>
+        </div>
+      </div>
+      <div class="rule-step">
+        <span class="rule-num">4</span>
+        <div>
+          <h3>Adivinhe e vença</h3>
+          <p>Depois da resposta, quem perguntou pode tentar adivinhar o jogador ou passar a vez. Se errar, a vez passa. Se acertar, ganha a partida!</p>
+        </div>
+      </div>
+      <div class="tip-box">
+        <strong>Dicas de perguntas:</strong> “É brasileiro?”, “É goleiro?”, “Já ganhou uma Copa do Mundo?”, “Ainda está em atividade?”, “Jogou no Barcelona?”, “É atacante?”.
+        Respostas como “depende” não valem: o Guardião deve responder só sim ou não.
+      </div>
+    </div>
+  </template>
+
+  <datalist id="player-names"></datalist>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+# ⚽ Acertadores
+
+Jogo online multiplayer de perguntas de **sim ou não**. Um jogador de futebol é sorteado em segredo, uma pessoa vira o **Guardião do Segredo** e os outros precisam descobrir quem é — perguntando, arriscando palpites e passando a vez.
+
+> Um jogador secreto. Uma pessoa responde. Todos perguntam. Quem acertar primeiro vence.
+
+## Como funciona
+
+1. **Crie a sala** e compartilhe o código (ou o link) com os amigos. A sala aceita até 100 jogadores (um limite de segurança).
+2. Quando o anfitrião inicia, o jogo sorteia:
+   - um **Guardião do Segredo** (um dos jogadores);
+   - um **jogador de futebol secreto** do banco com mais de 150 nomes.
+3. Só o Guardião vê quem é o jogador secreto.
+4. Cada acertador, na sua vez, faz **uma pergunta** que só pode ser respondida com **Sim** ou **Não**.
+5. Depois da resposta, quem perguntou pode **adivinhar** o jogador secreto ou **passar a vez**.
+   - Acertou? Ganha a partida.
+   - Errou? A vez passa para o próximo.
+6. Se ninguém acertar, a rodada continua com perguntas até alguém cravar.
+
+## Recursos
+
+- Salas privadas com código de 5 caracteres e link de convite.
+- Sorteio aleatório de Guardião e de jogador secreto.
+- Histórico da mesa com perguntas, respostas e palpites.
+- Painel privado do Guardião com país, posição e época do jogador secreto.
+- Reconexão automática ao atualizar a página.
+- Som discreto, confete no acerto, layout responsivo e tema de campo de futebol.
+- Banco de jogadores com aliases para aceitar palpites como “Messi”, “CR7” ou “Fenômeno”.
+- **Revelação com foto**: no fim da partida, o jogador secreto aparece com nome, país, posição, época e uma foto.
+- Sem banco de dados: o estado das salas fica em memória no servidor.
+
+## Rodar localmente
+
+Requisitos: **Node.js 18+**.
+
+```bash
+npm install
+npm start
+```
+
+Abra [http://localhost:3000](http://localhost:3000). O terminal também mostra o endereço da sua rede local, útil para jogar com quem está no mesmo Wi-Fi.
+
+Para jogar em redes diferentes:
+
+- **Deploy na Render**: o arquivo `render.yaml` já está pronto. Suba o repositório no GitHub, crie um Web Service na Render apontando para ele ou use o Blueprint. A Render define a porta automaticamente via `PORT`.
+- **Túnel rápido**: rode o app localmente e use algo como `ngrok http 3000` (ou Cloudflare Tunnel) para gerar um link público.
+- Qualquer serviço que rode Node.js e suporte WebSockets funciona (Railway, Fly.io, VPS etc.).
+
+## Estrutura
+
+```
+acertadores/
+├── server.js              # HTTP + Socket.IO + regras do jogo
+├── lib/footballers.js     # banco de jogadores, normalização e aliases
+├── lib/player-photos.json # mapa de fotos por jogador
+├── scripts/
+│   └── build-player-photos.js # baixa as fotos da Wikipédia
+├── public/
+│   ├── index.html         # telas: entrada, lobby e jogo
+│   ├── style.css          # identidade visual e responsividade
+│   ├── app.js             # cliente em tempo real
+│   └── photos/            # fotos usadas na revelação
+├── tests/simulate.js      # simulação automatizada de uma partida
+├── render.yaml
+└── package.json
+```
+
+## Fotos dos jogadores
+
+As fotos ficam em `public/photos/` e são servidas pelo próprio jogo, então a revelação funciona mesmo offline. O mapa `lib/player-photos.json` liga o `id` de cada jogador ao arquivo local e à página de origem na Wikipédia.
+
+Para baixar/atualizar as fotos (precisa de internet):
+
+```bash
+npm run photos
+```
+
+O script consulta a Wikipédia em inglês, baixa as imagens em tamanho de exibição e reescreve o mapa. Se um jogador ficar sem foto, a revelação mostra as iniciais do nome como reserva — o jogo continua funcionando.
+
+As imagens pertencem aos seus autores e estão sob licenças livres da Wikimedia Commons; o crédito “Foto: Wikipédia” na tela leva à página do jogador.
+
+## Personalizar o banco de jogadores
+
+Edite `lib/footballers.js`. Cada item segue este formato:
+
+```js
+{
+  id: 'nome-unico',
+  name: 'Nome Completo',
+  country: 'País',
+  position: 'Atacante', // Goleiro, Zagueiro, Lateral, Volante, Meia ou Atacante
+  era: 'Ativo',         // ou um intervalo, ex.: '1990–2005'
+  aliases: ['apelido', 'nome curto'],
+}
+```
+
+Os `aliases` são usados para validar palpites. Se dois jogadores gerarem o mesmo apelido normalizado, o palpite fica ambíguo e o jogo pede o nome completo.
+
+## Testes
+
+Com o servidor rodando em outra porta (para não conflitar com o jogo):
+
+```bash
+# terminal 1
+PORT=3100 npm start
+
+# terminal 2
+URL=http://localhost:3100 npm run simulate
+```
+
+No Windows PowerShell:
+
+```powershell
+$env:PORT=3100; npm start
+# em outro terminal:
+$env:URL='http://localhost:3100'; npm run simulate
+```
+
+O teste cria uma sala com três clientes, valida o sorteio, esconde o segredo dos acertadores, pergunta, responde, erra, acerta e inicia uma revanche.
+
+## Observações
+
+- O estado das salas é mantido em memória. Reiniciar o servidor encerra as partidas.
+- Cada aba do navegador pode ser um jogador diferente (a sessão fica em `sessionStorage`); recarregar a aba retoma o mesmo lugar.
+- A gravação de jogadores é feita com texto escapado no cliente; não há HTML de usuário injetado.
