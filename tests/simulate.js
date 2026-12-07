@@ -82,12 +82,41 @@ async function main() {
 
   const meInLobby = host.state.players.find((player) => player.id === host.state.yourId);
   assert.equal(meInLobby.isHost, true, 'host should be host');
+  assert.equal(host.state.mode, 'online', 'the default game mode should be online');
+
+  const guest = guests[0];
+  guest.errors.length = 0;
+  guest.socket.emit('set_mode', { mode: 'presencial' });
+  await new Promise((resolve) => setTimeout(resolve, 150));
+  assert.ok(guest.errors.length > 0, 'only the host should change the game mode');
+
+  host.errors.length = 0;
+  host.socket.emit('set_mode', { mode: 'invalido' });
+  await new Promise((resolve) => setTimeout(resolve, 150));
+  assert.ok(host.errors.length > 0, 'an invalid game mode should be rejected');
+
+  host.socket.emit('set_mode', { mode: 'presencial' });
+  await waitFor(
+    () => clients.every((client) => client.state.mode === 'presencial'),
+    'host changes the mode to presencial',
+  );
+
+  host.socket.emit('set_mode', { mode: 'online' });
+  await waitFor(
+    () => clients.every((client) => client.state.mode === 'online'),
+    'host changes the mode back to online',
+  );
 
   host.socket.emit('start_game');
   await waitFor(
     () => clients.every((client) => client.state?.status === 'playing'),
     'game starts',
   );
+
+  host.errors.length = 0;
+  host.socket.emit('set_mode', { mode: 'presencial' });
+  await new Promise((resolve) => setTimeout(resolve, 150));
+  assert.ok(host.errors.length > 0, 'the mode should not change after the game starts');
 
   const oracle = clients.find((client) => client.state.isOracle);
   assert.ok(oracle, 'there should be an oracle');

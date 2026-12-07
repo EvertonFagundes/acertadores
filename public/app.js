@@ -391,6 +391,21 @@
 
     const connected = state.players.filter((player) => player.connected).length;
     const isHost = state.yourId === state.hostId;
+    const mode = state.mode || 'online';
+
+    $('#lobby-mode-badge').textContent = mode === 'presencial' ? '🏟️ Presencial' : '🌐 Online';
+    $('#lobby-mode-badge').className = `mode-badge ${mode}`;
+    $('#lobby-mode-hint').textContent = mode === 'presencial'
+      ? 'Todos na mesma mesa: o Guardião vê o segredo no celular e responde no app. As perguntas podem ser faladas e registradas aqui.'
+      : 'Cada jogador entra pelo próprio celular, de onde estiver. As perguntas são digitadas no jogo.';
+
+    $('#mode-options').hidden = !isHost;
+    $$('#mode-options [data-mode]').forEach((option) => {
+      const active = option.dataset.mode === mode;
+      option.classList.toggle('active', active);
+      option.disabled = active;
+      option.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
 
     $('#start-game').hidden = !isHost;
     $('#start-game').disabled = connected < 2;
@@ -499,6 +514,7 @@
     }
 
     element.hidden = false;
+    const presencial = state.mode === 'presencial';
     const current = state.currentPlayerName || '…';
     const oracle = state.oracleName || '…';
     let kicker = '';
@@ -508,12 +524,16 @@
     if (state.phase === 'asking') {
       if (state.isCurrent) {
         kicker = 'Sua vez';
-        title = 'Faça uma pergunta de sim ou não';
-        subtitle = 'Uma pergunta por vez. O Guardião responde apenas sim ou não.';
+        title = presencial ? 'Pergunte em voz alta' : 'Faça uma pergunta de sim ou não';
+        subtitle = presencial
+          ? 'Registre a pergunta aqui para a mesa acompanhar.'
+          : 'Uma pergunta por vez. O Guardião responde apenas sim ou não.';
       } else if (state.isOracle) {
         kicker = 'Aguardando';
-        title = `${current} vai perguntar`;
-        subtitle = 'Fique pronto para responder só com sim ou não.';
+        title = presencial ? `${current} vai registrar a pergunta` : `${current} vai perguntar`;
+        subtitle = presencial
+          ? 'Responda no app quando a pergunta aparecer.'
+          : 'Fique pronto para responder só com sim ou não.';
       } else {
         kicker = `Vez de ${current}`;
         title = 'Pensando na pergunta…';
@@ -536,8 +556,10 @@
     } else if (state.phase === 'guess') {
       if (state.isCurrent) {
         kicker = 'Sua chance';
-        title = 'Adivinhe o jogador secreto…';
-        subtitle = 'Use a resposta para tentar acertar ou passe a vez.';
+        title = presencial ? 'Palpite em voz alta' : 'Adivinhe o jogador secreto…';
+        subtitle = presencial
+          ? 'Fale o nome e registre aqui — ou passe a vez.'
+          : 'Use a resposta para tentar acertar ou passe a vez.';
       } else {
         kicker = `Vez de ${current}`;
         title = `${current} está decidindo…`;
@@ -624,6 +646,8 @@
   ];
 
   function actionHtml(state) {
+    const presencial = state.mode === 'presencial';
+
     if (state.status === 'finished') {
       const winner = state.winnerName || 'Alguém';
       const isWinner = state.winnerId === state.yourId;
@@ -649,7 +673,9 @@
         return `
           <div class="action-card turn-mine">
             <h3>Sua pergunta</h3>
-            <p class="action-sub">Pergunte algo que possa ser respondido com sim ou não.</p>
+            <p class="action-sub">${presencial
+              ? 'Perguntem em voz alta. Registre a pergunta aqui para a mesa acompanhar.'
+              : 'Pergunte algo que possa ser respondido com sim ou não.'}</p>
             <form class="question-form" id="question-form" autocomplete="off">
               <div class="input-row">
                 <input id="question-input" type="text" maxlength="180" placeholder="Ex.: Ele é brasileiro?" required>
@@ -667,7 +693,9 @@
         <div class="action-card">
           <h3>${state.isOracle ? 'Aguardando a pergunta' : 'Aguardando a vez'}</h3>
           <p class="action-sub">${state.isOracle
-            ? `${esc(state.currentPlayerName || 'O acertador')} está escolhendo uma pergunta para você responder.`
+            ? (presencial
+              ? `${esc(state.currentPlayerName || 'O acertador')} vai registrar a pergunta do grupo.`
+              : `${esc(state.currentPlayerName || 'O acertador')} está escolhendo uma pergunta para você responder.`)
             : `${esc(state.currentPlayerName || 'O acertador da vez')} está pensando na pergunta.`}</p>
           <div class="wait-box">
             <span class="wait-dots"><span></span><span></span><span></span></span>
@@ -684,7 +712,7 @@
         return `
           <div class="action-card turn-mine">
             <h3>Responda a pergunta</h3>
-            <p class="action-sub">${esc(state.pending?.playerName || 'Um acertador')} perguntou:</p>
+            <p class="action-sub">${esc(state.pending?.playerName || 'Um acertador')} ${presencial ? 'registrou a pergunta do grupo' : 'perguntou'}:</p>
             <div class="pending-question">
               <div class="pq-label">Pergunta</div>
               <p>${esc(question)}</p>
@@ -723,7 +751,9 @@
         return `
           <div class="action-card turn-mine">
             <h3>Arrisca um palpite?</h3>
-            <p class="action-sub">Você pode tentar adivinhar o jogador secreto ou passar a vez.</p>
+            <p class="action-sub">${presencial
+              ? 'Fale o palpite em voz alta e registre aqui — ou passe a vez.'
+              : 'Você pode tentar adivinhar o jogador secreto ou passar a vez.'}</p>
             <div class="guess-box">
               <div class="last-answer">
                 <span>A resposta foi</span>
@@ -775,6 +805,7 @@
       state.lastAnswer?.answer || '',
       state.winnerId || '',
       state.round,
+      state.mode || 'online',
     ].join('|');
 
     if (signature === actionSignature) return;
@@ -863,8 +894,11 @@
   }
 
   function renderGame(state) {
+    const mode = state.mode || 'online';
     $('#game-code').textContent = state.code;
     $('#game-round').textContent = state.round || 1;
+    $('#game-mode').textContent = mode === 'presencial' ? '🏟️ Presencial' : '🌐 Online';
+    $('#game-mode').className = `mode-chip ${mode}`;
     $('#game-count').textContent = `${state.players.length}/${state.maxPlayers}`;
     renderPlayers($('#game-player-list'), state, true);
     renderRoleBanner(state);
@@ -879,6 +913,8 @@
     return {
       status: state.status,
       phase: state.phase,
+      round: state.round,
+      mode: state.mode || 'online',
       currentPlayerId: state.currentPlayerId,
       winnerId: state.winnerId,
       round: state.round,
@@ -892,6 +928,10 @@
 
     if (next.status === 'lobby' || (prev.status === 'finished' && next.status !== 'finished')) {
       stopConfetti();
+    }
+
+    if (prev.mode !== next.mode) {
+      toast(next.mode === 'presencial' ? 'Modo presencial ativado.' : 'Modo online ativado.', 'info');
     }
 
     if (prev.status !== 'finished' && next.status === 'finished' && next.winnerId) {
@@ -1115,6 +1155,21 @@
   $('#copy-link').addEventListener('click', () => {
     const code = game?.code || getSession()?.code;
     if (code) copyText(inviteLink(code), 'Link');
+  });
+
+  $('#invite-whatsapp').addEventListener('click', () => {
+    const code = game?.code || getSession()?.code;
+    if (!code) return;
+    const text = `Bora jogar Acertadores? Entre na sala ${code}: ${inviteLink(code)}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  });
+
+  $('#mode-options').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-mode]');
+    if (!button || button.disabled) return;
+    const mode = button.dataset.mode;
+    if ((game?.mode || 'online') === mode) return;
+    socket.emit('set_mode', { mode });
   });
 
   $('#lobby-leave').addEventListener('click', leaveRoom);

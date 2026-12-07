@@ -24,6 +24,7 @@ const DISCONNECT_GRACE_MS = 3 * 60 * 1000;
 const ROOM_TTL_MS = 4 * 60 * 60 * 1000;
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const POOL_NAMES = FOOTBALLERS.map((footballer) => footballer.name);
+const GAME_MODES = new Set(['online', 'presencial']);
 
 const app = express();
 app.disable('x-powered-by');
@@ -84,6 +85,10 @@ function cleanText(value, maxLength) {
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, maxLength);
+}
+
+function cleanMode(value) {
+  return GAME_MODES.has(value) ? value : 'online';
 }
 
 function pick(list) {
@@ -148,6 +153,7 @@ function buildState(room, viewer) {
     status: room.status,
     phase: room.phase,
     round: room.round,
+    mode: room.mode || 'online',
     hostId: room.hostId,
     yourId: viewer.id,
     isHost: viewer.id === room.hostId,
@@ -361,6 +367,7 @@ io.on('connection', (socket) => {
         hostId: player.id,
         players: [player],
         status: 'lobby',
+        mode: cleanMode(payload.mode),
         oracleId: null,
         secret: null,
         order: [],
@@ -484,6 +491,18 @@ io.on('connection', (socket) => {
       console.error('[rejoin]', error);
       ack?.({ ok: false, error: 'Não foi possível retomar a sala.' });
     }
+  });
+
+  socket.on('set_mode', (payload = {}) => {
+    const { room, player } = context(socket);
+    if (!room || !player) return;
+    if (room.hostId !== player.id) return sendError(socket, 'Só o anfitrião pode mudar o modo.');
+    if (room.status !== 'lobby') return sendError(socket, 'O modo só pode ser mudado antes do sorteio.');
+    if (!GAME_MODES.has(payload.mode)) return sendError(socket, 'Modo de jogo inválido.');
+    if ((room.mode || 'online') === payload.mode) return;
+
+    room.mode = payload.mode;
+    broadcast(room);
   });
 
   socket.on('start_game', () => {

@@ -25,7 +25,8 @@
           <h1 class="logo-title">ACERTA<span>DORES</span></h1>
           <p class="tagline">
             Um jogador de futebol secreto. Uma pessoa que conhece a resposta.
-            Todo mundo pergunta — só sim ou não. Quem acertar primeiro vence.
+            Cada um no seu celular, de qualquer lugar — só perguntas de sim ou não.
+            Quem acertar primeiro vence.
           </p>
         </header>
 
@@ -95,6 +96,16 @@
           <div class="invite-row">
             <input id="invite-link" type="text" readonly aria-label="Link de convite">
             <button id="copy-link" class="btn btn-primary btn-sm" type="button">Copiar link</button>
+            <button id="invite-whatsapp" class="btn btn-soft btn-sm" type="button">WhatsApp</button>
+          </div>
+          <div class="room-mode">
+            <span class="mode-box-label">Modo</span>
+            <span id="lobby-mode-badge" class="mode-badge online">🌐 Online</span>
+            <p id="lobby-mode-hint" class="mode-hint">Cada jogador no próprio celular. As perguntas são digitadas no jogo.</p>
+            <div id="mode-options" class="mode-options" hidden>
+              <button class="mode-btn" type="button" data-mode="online">🌐 Online</button>
+              <button class="mode-btn" type="button" data-mode="presencial">🏟️ Presencial</button>
+            </div>
           </div>
         </div>
 
@@ -131,6 +142,7 @@
       <header class="topbar">
         <div class="brand-small"><span class="brand-ball">⚽</span> ACERTADORES</div>
         <div class="topbar-right">
+          <span id="game-mode" class="mode-chip online">🌐 Online</span>
           <span class="room-chip">Sala <strong id="game-code">-----</strong></span>
           <span class="round-chip">Rodada <strong id="game-round">1</strong></span>
           <button id="sound-toggle" class="icon-btn" type="button" title="Ligar/desligar som" aria-label="Ligar ou desligar som">🔊</button>
@@ -189,7 +201,7 @@
         <span class="rule-num">1</span>
         <div>
           <h3>Entre na sala</h3>
-          <p>O anfitrião cria a sala e manda o código ou o link. Não há limite de jogadores.</p>
+          <p>O anfitrião cria a sala, escolhe o modo <strong>online</strong> ou <strong>presencial</strong> e manda o código ou o link. No online, cada um entra pelo próprio celular; no presencial, todos ficam na mesma mesa.</p>
         </div>
       </div>
       <div class="rule-step">
@@ -203,7 +215,7 @@
         <span class="rule-num">3</span>
         <div>
           <h3>Perguntas de sim ou não</h3>
-          <p>Cada acertador, na sua vez, faz uma pergunta sobre o jogador secreto. O Guardião responde apenas <strong>Sim</strong> ou <strong>Não</strong>.</p>
+          <p>Cada acertador, na sua vez, faz uma pergunta sobre o jogador secreto. O Guardião responde apenas <strong>Sim</strong> ou <strong>Não</strong>. No modo online a pergunta é digitada no jogo; no presencial, pode ser falada em voz alta e registrada no app.</p>
         </div>
       </div>
       <div class="rule-step">

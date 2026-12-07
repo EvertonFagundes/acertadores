@@ -17,9 +17,18 @@ Jogo online multiplayer de perguntas de **sim ou não**. Um jogador de futebol �
    - Errou? A vez passa para o próximo.
 6. Se ninguém acertar, a rodada continua com perguntas até alguém cravar.
 
+## Modos de jogo
+
+- **Online (padrão)**: cada jogador entra pelo link no próprio celular, de onde estiver. O acertador da vez digita a pergunta e o Guardião responde Sim/Não no jogo.
+- **Presencial**: todos na mesma mesa. O anfitrião troca o modo no lobby, as perguntas podem ser faladas e o acertador da vez registra no app. O Guardião vê o segredo no celular e responde.
+
+O anfitrião pode trocar o modo no lobby, antes do sorteio. A mecânica, o sorteio e o histórico são os mesmos nos dois modos.
+
 ## Recursos
 
 - Salas privadas com código de 5 caracteres e link de convite.
+- Convite rápido por link, código ou WhatsApp.
+- Modo online e modo presencial, com troca pelo anfitrião no lobby.
 - Sorteio aleatório de Guardião e de jogador secreto.
 - Histórico da mesa com perguntas, respostas e palpites.
 - Painel privado do Guardião com país, posição e época do jogador secreto.
