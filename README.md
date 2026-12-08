@@ -11,7 +11,7 @@ Jogo online multiplayer de perguntas de **sim ou não**. Um jogador de futebol �
 1. **Crie a sala** e compartilhe o código (ou o link) com os amigos. A sala aceita até 100 jogadores (um limite de segurança).
 2. Quando o anfitrião inicia, o jogo sorteia:
    - um **Guardião do Segredo** (um dos jogadores);
-   - um **jogador de futebol secreto** do banco com mais de 150 nomes.
+   - um **jogador de futebol secreto** do banco com 330 nomes.
 3. Só o Guardião vê quem é o jogador secreto.
 4. Cada acertador, na sua vez, faz **uma pergunta** que só pode ser respondida com **Sim** ou **Não**.
 5. Depois da resposta, quem perguntou pode **adivinhar** o jogador secreto ou **passar a vez**.
@@ -40,7 +40,7 @@ O anfitrião pode trocar o modo no lobby, antes do sorteio. A mecânica, o sorte
 - Painel privado do Guardião com país, posição e época do jogador secreto.
 - Reconexão automática ao atualizar a página.
 - Som discreto, confete no acerto, layout responsivo e tema de campo de futebol.
-- Banco de jogadores com aliases para aceitar palpites como “Messi”, “CR7” ou “Fenômeno”.
+- Banco com **330 jogadores** e aliases para aceitar palpites como “Messi”, “CR7” ou “Fenômeno”.
 - **Revelação com foto**: no fim da partida, o jogador secreto aparece com nome, país, posição, época e uma foto.
 - Sem banco de dados: o estado das salas fica em memória no servidor.
 

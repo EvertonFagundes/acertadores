@@ -928,5 +928,899 @@
     "title": "Sam Kerr",
     "photo": "/photos/sam-kerr.jpg",
     "page": "https://en.wikipedia.org/wiki/Sam_Kerr"
+  },
+  "bebeto": {
+    "name": "Bebeto",
+    "title": "Bebeto",
+    "photo": "/photos/bebeto.jpg",
+    "page": "https://en.wikipedia.org/wiki/Bebeto"
+  },
+  "dunga": {
+    "name": "Dunga",
+    "title": "Dunga",
+    "photo": "/photos/dunga.jpg",
+    "page": "https://en.wikipedia.org/wiki/Dunga"
+  },
+  "jairzinho": {
+    "name": "Jairzinho",
+    "title": "Jairzinho",
+    "photo": "/photos/jairzinho.jpg",
+    "page": "https://en.wikipedia.org/wiki/Jairzinho"
+  },
+  "tostao": {
+    "name": "Tostão",
+    "title": "Tostão",
+    "photo": "/photos/tostao.jpg",
+    "page": "https://en.wikipedia.org/wiki/Tost%C3%A3o"
+  },
+  "didi": {
+    "name": "Didi",
+    "title": "Didi (footballer, born 1928)",
+    "photo": "/photos/didi.jpg",
+    "page": "https://en.wikipedia.org/wiki/Didi_(footballer%2C_born_1928)"
+  },
+  "nilton-santos": {
+    "name": "Nílton Santos",
+    "title": "Nílton Santos",
+    "photo": "/photos/nilton-santos.jpg",
+    "page": "https://en.wikipedia.org/wiki/N%C3%ADlton_Santos"
+  },
+  "carlos-alberto": {
+    "name": "Carlos Alberto Torres",
+    "title": "Carlos Alberto Torres",
+    "photo": "/photos/carlos-alberto.jpg",
+    "page": "https://en.wikipedia.org/wiki/Carlos_Alberto_Torres"
+  },
+  "gilmar": {
+    "name": "Gilmar",
+    "title": "Gilmar",
+    "photo": "/photos/gilmar.jpg",
+    "page": "https://en.wikipedia.org/wiki/Gilmar"
+  },
+  "juninho-pernambucano": {
+    "name": "Juninho Pernambucano",
+    "title": "Juninho Pernambucano",
+    "photo": "/photos/juninho-pernambucano.jpg",
+    "page": "https://en.wikipedia.org/wiki/Juninho_Pernambucano"
+  },
+  "robinho": {
+    "name": "Robinho",
+    "title": "Robinho",
+    "photo": "/photos/robinho.jpg",
+    "page": "https://en.wikipedia.org/wiki/Robinho"
+  },
+  "alex-souza": {
+    "name": "Alex",
+    "title": "Alex (footballer, born 1977)",
+    "photo": "/photos/alex-souza.png",
+    "page": "https://en.wikipedia.org/wiki/Alex_(footballer%2C_born_1977)"
+  },
+  "ze-roberto": {
+    "name": "Zé Roberto",
+    "title": "Zé Roberto",
+    "photo": "/photos/ze-roberto.jpg",
+    "page": "https://en.wikipedia.org/wiki/Z%C3%A9_Roberto"
+  },
+  "raphinha": {
+    "name": "Raphinha",
+    "title": "Raphinha",
+    "photo": "/photos/raphinha.jpg",
+    "page": "https://en.wikipedia.org/wiki/Raphinha"
+  },
+  "gabriel-jesus": {
+    "name": "Gabriel Jesus",
+    "title": "Gabriel Jesus",
+    "photo": "/photos/gabriel-jesus.jpg",
+    "page": "https://en.wikipedia.org/wiki/Gabriel_Jesus"
+  },
+  "richarlison": {
+    "name": "Richarlison",
+    "title": "Richarlison",
+    "photo": "/photos/richarlison.jpg",
+    "page": "https://en.wikipedia.org/wiki/Richarlison"
+  },
+  "marquinhos": {
+    "name": "Marquinhos",
+    "title": "Marquinhos",
+    "photo": "/photos/marquinhos.jpg",
+    "page": "https://en.wikipedia.org/wiki/Marquinhos"
+  },
+  "eder-militao": {
+    "name": "Éder Militão",
+    "title": "Éder Militão",
+    "photo": "/photos/eder-militao.jpg",
+    "page": "https://en.wikipedia.org/wiki/%C3%89der_Milit%C3%A3o"
+  },
+  "dani-alves": {
+    "name": "Dani Alves",
+    "title": "Dani Alves",
+    "photo": "/photos/dani-alves.jpg",
+    "page": "https://en.wikipedia.org/wiki/Dani_Alves"
+  },
+  "fernandinho": {
+    "name": "Fernandinho",
+    "title": "Fernandinho (footballer, born May 1985)",
+    "photo": "/photos/fernandinho.jpg",
+    "page": "https://en.wikipedia.org/wiki/Fernandinho_(footballer%2C_born_May_1985)"
+  },
+  "endrick": {
+    "name": "Endrick",
+    "title": "Endrick",
+    "photo": "/photos/endrick.jpg",
+    "page": "https://en.wikipedia.org/wiki/Endrick"
+  },
+  "cristiane": {
+    "name": "Cristiane",
+    "title": "Cristiane (footballer)",
+    "photo": "/photos/cristiane.jpg",
+    "page": "https://en.wikipedia.org/wiki/Cristiane_(footballer)"
+  },
+  "debinha": {
+    "name": "Debinha",
+    "title": "Debinha",
+    "photo": "/photos/debinha.jpg",
+    "page": "https://en.wikipedia.org/wiki/Debinha"
+  },
+  "veron": {
+    "name": "Juan Sebastián Verón",
+    "title": "Juan Sebastián Verón",
+    "photo": "/photos/veron.jpg",
+    "page": "https://en.wikipedia.org/wiki/Juan_Sebasti%C3%A1n_Ver%C3%B3n"
+  },
+  "aimar": {
+    "name": "Pablo Aimar",
+    "title": "Pablo Aimar",
+    "photo": "/photos/aimar.jpg",
+    "page": "https://en.wikipedia.org/wiki/Pablo_Aimar"
+  },
+  "saviola": {
+    "name": "Javier Saviola",
+    "title": "Javier Saviola",
+    "photo": "/photos/saviola.jpg",
+    "page": "https://en.wikipedia.org/wiki/Javier_Saviola"
+  },
+  "simeone": {
+    "name": "Diego Simeone",
+    "title": "Diego Simeone",
+    "photo": "/photos/simeone.jpg",
+    "page": "https://en.wikipedia.org/wiki/Diego_Simeone"
+  },
+  "heinze": {
+    "name": "Gabriel Heinze",
+    "title": "Gabriel Heinze",
+    "photo": "/photos/heinze.jpg",
+    "page": "https://en.wikipedia.org/wiki/Gabriel_Heinze"
+  },
+  "walter-samuel": {
+    "name": "Walter Samuel",
+    "title": "Walter Samuel",
+    "photo": "/photos/walter-samuel.jpg",
+    "page": "https://en.wikipedia.org/wiki/Walter_Samuel"
+  },
+  "diego-milito": {
+    "name": "Diego Milito",
+    "title": "Diego Milito",
+    "photo": "/photos/diego-milito.jpg",
+    "page": "https://en.wikipedia.org/wiki/Diego_Milito"
+  },
+  "lautaro": {
+    "name": "Lautaro Martínez",
+    "title": "Lautaro Martínez",
+    "photo": "/photos/lautaro.jpg",
+    "page": "https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez"
+  },
+  "julian-alvarez": {
+    "name": "Julián Álvarez",
+    "title": "Julián Alvarez",
+    "photo": "/photos/julian-alvarez.jpg",
+    "page": "https://en.wikipedia.org/wiki/Juli%C3%A1n_Alvarez"
+  },
+  "enzo-fernandez": {
+    "name": "Enzo Fernández",
+    "title": "Enzo Fernández",
+    "photo": "/photos/enzo-fernandez.jpg",
+    "page": "https://en.wikipedia.org/wiki/Enzo_Fern%C3%A1ndez"
+  },
+  "de-paul": {
+    "name": "Rodrigo De Paul",
+    "title": "Rodrigo De Paul",
+    "photo": "/photos/de-paul.jpg",
+    "page": "https://en.wikipedia.org/wiki/Rodrigo_De_Paul"
+  },
+  "mac-allister": {
+    "name": "Alexis Mac Allister",
+    "title": "Alexis Mac Allister",
+    "photo": "/photos/mac-allister.jpg",
+    "page": "https://en.wikipedia.org/wiki/Alexis_Mac_Allister"
+  },
+  "otamendi": {
+    "name": "Nicolás Otamendi",
+    "title": "Nicolás Otamendi",
+    "photo": "/photos/otamendi.jpg",
+    "page": "https://en.wikipedia.org/wiki/Nicol%C3%A1s_Otamendi"
+  },
+  "francescoli": {
+    "name": "Enzo Francescoli",
+    "title": "Enzo Francescoli",
+    "photo": "/photos/francescoli.jpg",
+    "page": "https://en.wikipedia.org/wiki/Enzo_Francescoli"
+  },
+  "recoba": {
+    "name": "Álvaro Recoba",
+    "title": "Álvaro Recoba",
+    "photo": "/photos/recoba.jpg",
+    "page": "https://en.wikipedia.org/wiki/%C3%81lvaro_Recoba"
+  },
+  "muslera": {
+    "name": "Fernando Muslera",
+    "title": "Fernando Muslera",
+    "photo": "/photos/muslera.jpg",
+    "page": "https://en.wikipedia.org/wiki/Fernando_Muslera"
+  },
+  "valverde": {
+    "name": "Federico Valverde",
+    "title": "Federico Valverde",
+    "photo": "/photos/valverde.jpg",
+    "page": "https://en.wikipedia.org/wiki/Federico_Valverde"
+  },
+  "lugano": {
+    "name": "Diego Lugano",
+    "title": "Diego Lugano",
+    "photo": "/photos/lugano.jpg",
+    "page": "https://en.wikipedia.org/wiki/Diego_Lugano"
+  },
+  "darwin-nunez": {
+    "name": "Darwin Núñez",
+    "title": "Darwin Núñez",
+    "photo": "/photos/darwin-nunez.jpg",
+    "page": "https://en.wikipedia.org/wiki/Darwin_N%C3%BA%C3%B1ez"
+  },
+  "nani": {
+    "name": "Nani",
+    "title": "Nani (footballer)",
+    "photo": "/photos/nani.jpg",
+    "page": "https://en.wikipedia.org/wiki/Nani_(footballer)"
+  },
+  "bernardo-silva": {
+    "name": "Bernardo Silva",
+    "title": "Bernardo Silva",
+    "photo": "/photos/bernardo-silva.jpg",
+    "page": "https://en.wikipedia.org/wiki/Bernardo_Silva"
+  },
+  "joao-felix": {
+    "name": "João Félix",
+    "title": "João Félix",
+    "photo": "/photos/joao-felix.jpg",
+    "page": "https://en.wikipedia.org/wiki/Jo%C3%A3o_F%C3%A9lix"
+  },
+  "ruben-dias": {
+    "name": "Rúben Dias",
+    "title": "Rúben Dias",
+    "photo": "/photos/ruben-dias.jpg",
+    "page": "https://en.wikipedia.org/wiki/R%C3%BAben_Dias"
+  },
+  "cancelo": {
+    "name": "João Cancelo",
+    "title": "João Cancelo",
+    "photo": "/photos/cancelo.jpg",
+    "page": "https://en.wikipedia.org/wiki/Jo%C3%A3o_Cancelo"
+  },
+  "rafael-leao": {
+    "name": "Rafael Leão",
+    "title": "Rafael Leão",
+    "photo": "/photos/rafael-leao.jpg",
+    "page": "https://en.wikipedia.org/wiki/Rafael_Le%C3%A3o"
+  },
+  "pauleta": {
+    "name": "Pauleta",
+    "title": "Pauleta",
+    "photo": "/photos/pauleta.jpg",
+    "page": "https://en.wikipedia.org/wiki/Pauleta"
+  },
+  "simao": {
+    "name": "Simão Sabrosa",
+    "title": "Simão Sabrosa",
+    "photo": "/photos/simao.jpg",
+    "page": "https://en.wikipedia.org/wiki/Sim%C3%A3o_Sabrosa"
+  },
+  "david-silva": {
+    "name": "David Silva",
+    "title": "David Silva",
+    "photo": "/photos/david-silva.jpg",
+    "page": "https://en.wikipedia.org/wiki/David_Silva"
+  },
+  "fabregas": {
+    "name": "Cesc Fàbregas",
+    "title": "Cesc Fàbregas",
+    "photo": "/photos/fabregas.jpg",
+    "page": "https://en.wikipedia.org/wiki/Cesc_F%C3%A0bregas"
+  },
+  "morata": {
+    "name": "Álvaro Morata",
+    "title": "Álvaro Morata",
+    "photo": "/photos/morata.jpg",
+    "page": "https://en.wikipedia.org/wiki/%C3%81lvaro_Morata"
+  },
+  "carvajal": {
+    "name": "Dani Carvajal",
+    "title": "Dani Carvajal",
+    "photo": "/photos/carvajal.jpg",
+    "page": "https://en.wikipedia.org/wiki/Dani_Carvajal"
+  },
+  "gavi": {
+    "name": "Gavi",
+    "title": "Gavi (footballer)",
+    "photo": "/photos/gavi.jpg",
+    "page": "https://en.wikipedia.org/wiki/Gavi_(footballer)"
+  },
+  "isco": {
+    "name": "Isco",
+    "title": "Isco",
+    "photo": "/photos/isco.jpg",
+    "page": "https://en.wikipedia.org/wiki/Isco"
+  },
+  "de-gea": {
+    "name": "David de Gea",
+    "title": "David de Gea",
+    "photo": "/photos/de-gea.jpg",
+    "page": "https://en.wikipedia.org/wiki/David_de_Gea"
+  },
+  "hierro": {
+    "name": "Fernando Hierro",
+    "title": "Fernando Hierro",
+    "photo": "/photos/hierro.jpg",
+    "page": "https://en.wikipedia.org/wiki/Fernando_Hierro"
+  },
+  "deschamps": {
+    "name": "Didier Deschamps",
+    "title": "Didier Deschamps",
+    "photo": "/photos/deschamps.jpg",
+    "page": "https://en.wikipedia.org/wiki/Didier_Deschamps"
+  },
+  "vieira": {
+    "name": "Patrick Vieira",
+    "title": "Patrick Vieira",
+    "photo": "/photos/vieira.jpg",
+    "page": "https://en.wikipedia.org/wiki/Patrick_Vieira"
+  },
+  "pires": {
+    "name": "Robert Pirès",
+    "title": "Robert Pires",
+    "photo": "/photos/pires.jpg",
+    "page": "https://en.wikipedia.org/wiki/Robert_Pires"
+  },
+  "trezeguet": {
+    "name": "David Trezeguet",
+    "title": "David Trezeguet",
+    "photo": "/photos/trezeguet.jpg",
+    "page": "https://en.wikipedia.org/wiki/David_Trezeguet"
+  },
+  "anelka": {
+    "name": "Nicolas Anelka",
+    "title": "Nicolas Anelka",
+    "photo": "/photos/anelka.jpg",
+    "page": "https://en.wikipedia.org/wiki/Nicolas_Anelka"
+  },
+  "ribery": {
+    "name": "Franck Ribéry",
+    "title": "Franck Ribéry",
+    "photo": "/photos/ribery.jpg",
+    "page": "https://en.wikipedia.org/wiki/Franck_Rib%C3%A9ry"
+  },
+  "evra": {
+    "name": "Patrice Evra",
+    "title": "Patrice Evra",
+    "photo": "/photos/evra.jpg",
+    "page": "https://en.wikipedia.org/wiki/Patrice_Evra"
+  },
+  "varane": {
+    "name": "Raphaël Varane",
+    "title": "Raphaël Varane",
+    "photo": "/photos/varane.jpg",
+    "page": "https://en.wikipedia.org/wiki/Rapha%C3%ABl_Varane"
+  },
+  "pogba": {
+    "name": "Paul Pogba",
+    "title": "Paul Pogba",
+    "photo": "/photos/pogba.jpg",
+    "page": "https://en.wikipedia.org/wiki/Paul_Pogba"
+  },
+  "giroud": {
+    "name": "Olivier Giroud",
+    "title": "Olivier Giroud",
+    "photo": "/photos/giroud.png",
+    "page": "https://en.wikipedia.org/wiki/Olivier_Giroud"
+  },
+  "dembele": {
+    "name": "Ousmane Dembélé",
+    "title": "Ousmane Dembélé",
+    "photo": "/photos/dembele.jpg",
+    "page": "https://en.wikipedia.org/wiki/Ousmane_Demb%C3%A9l%C3%A9"
+  },
+  "tchouameni": {
+    "name": "Aurélien Tchouaméni",
+    "title": "Aurélien Tchouaméni",
+    "photo": "/photos/tchouameni.jpg",
+    "page": "https://en.wikipedia.org/wiki/Aur%C3%A9lien_Tchouam%C3%A9ni"
+  },
+  "renard": {
+    "name": "Wendie Renard",
+    "title": "Wendie Renard",
+    "photo": "/photos/renard.jpg",
+    "page": "https://en.wikipedia.org/wiki/Wendie_Renard"
+  },
+  "vieri": {
+    "name": "Christian Vieri",
+    "title": "Christian Vieri",
+    "photo": "/photos/vieri.jpg",
+    "page": "https://en.wikipedia.org/wiki/Christian_Vieri"
+  },
+  "inzaghi": {
+    "name": "Filippo Inzaghi",
+    "title": "Filippo Inzaghi",
+    "photo": "/photos/inzaghi.jpg",
+    "page": "https://en.wikipedia.org/wiki/Filippo_Inzaghi"
+  },
+  "gattuso": {
+    "name": "Gennaro Gattuso",
+    "title": "Gennaro Gattuso",
+    "photo": "/photos/gattuso.jpg",
+    "page": "https://en.wikipedia.org/wiki/Gennaro_Gattuso"
+  },
+  "zambrotta": {
+    "name": "Gianluca Zambrotta",
+    "title": "Gianluca Zambrotta",
+    "photo": "/photos/zambrotta.jpg",
+    "page": "https://en.wikipedia.org/wiki/Gianluca_Zambrotta"
+  },
+  "materazzi": {
+    "name": "Marco Materazzi",
+    "title": "Marco Materazzi",
+    "photo": "/photos/materazzi.jpg",
+    "page": "https://en.wikipedia.org/wiki/Marco_Materazzi"
+  },
+  "bonucci": {
+    "name": "Leonardo Bonucci",
+    "title": "Leonardo Bonucci",
+    "photo": "/photos/bonucci.jpg",
+    "page": "https://en.wikipedia.org/wiki/Leonardo_Bonucci"
+  },
+  "verratti": {
+    "name": "Marco Verratti",
+    "title": "Marco Verratti",
+    "photo": "/photos/verratti.jpg",
+    "page": "https://en.wikipedia.org/wiki/Marco_Verratti"
+  },
+  "immobile": {
+    "name": "Ciro Immobile",
+    "title": "Ciro Immobile",
+    "photo": "/photos/immobile.jpg",
+    "page": "https://en.wikipedia.org/wiki/Ciro_Immobile"
+  },
+  "barella": {
+    "name": "Nicolò Barella",
+    "title": "Nicolò Barella",
+    "photo": "/photos/barella.jpg",
+    "page": "https://en.wikipedia.org/wiki/Nicol%C3%B2_Barella"
+  },
+  "donnarumma": {
+    "name": "Gianluigi Donnarumma",
+    "title": "Gianluigi Donnarumma",
+    "photo": "/photos/donnarumma.jpg",
+    "page": "https://en.wikipedia.org/wiki/Gianluigi_Donnarumma"
+  },
+  "toni": {
+    "name": "Luca Toni",
+    "title": "Luca Toni",
+    "photo": "/photos/toni.jpg",
+    "page": "https://en.wikipedia.org/wiki/Luca_Toni"
+  },
+  "klinsmann": {
+    "name": "Jürgen Klinsmann",
+    "title": "Jürgen Klinsmann",
+    "photo": "/photos/klinsmann.jpg",
+    "page": "https://en.wikipedia.org/wiki/J%C3%BCrgen_Klinsmann"
+  },
+  "rummenigge": {
+    "name": "Karl-Heinz Rummenigge",
+    "title": "Karl-Heinz Rummenigge",
+    "photo": "/photos/rummenigge.jpg",
+    "page": "https://en.wikipedia.org/wiki/Karl-Heinz_Rummenigge"
+  },
+  "breitner": {
+    "name": "Paul Breitner",
+    "title": "Paul Breitner",
+    "photo": "/photos/breitner.jpg",
+    "page": "https://en.wikipedia.org/wiki/Paul_Breitner"
+  },
+  "ballack": {
+    "name": "Michael Ballack",
+    "title": "Michael Ballack",
+    "photo": "/photos/ballack.jpg",
+    "page": "https://en.wikipedia.org/wiki/Michael_Ballack"
+  },
+  "schweinsteiger": {
+    "name": "Bastian Schweinsteiger",
+    "title": "Bastian Schweinsteiger",
+    "photo": "/photos/schweinsteiger.jpg",
+    "page": "https://en.wikipedia.org/wiki/Bastian_Schweinsteiger"
+  },
+  "thomas-muller": {
+    "name": "Thomas Müller",
+    "title": "Thomas Müller",
+    "photo": "/photos/thomas-muller.jpg",
+    "page": "https://en.wikipedia.org/wiki/Thomas_M%C3%BCller"
+  },
+  "boateng": {
+    "name": "Jérôme Boateng",
+    "title": "Jérôme Boateng",
+    "photo": "/photos/boateng.jpg",
+    "page": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%B4me_Boateng"
+  },
+  "hummels": {
+    "name": "Mats Hummels",
+    "title": "Mats Hummels",
+    "photo": "/photos/hummels.jpg",
+    "page": "https://en.wikipedia.org/wiki/Mats_Hummels"
+  },
+  "gundogan": {
+    "name": "İlkay Gündoğan",
+    "title": "İlkay Gündoğan",
+    "photo": "/photos/gundogan.jpg",
+    "page": "https://en.wikipedia.org/wiki/%C4%B0lkay_G%C3%BCndo%C4%9Fan"
+  },
+  "musiala": {
+    "name": "Jamal Musiala",
+    "title": "Jamal Musiala",
+    "photo": "/photos/musiala.jpg",
+    "page": "https://en.wikipedia.org/wiki/Jamal_Musiala"
+  },
+  "wirtz": {
+    "name": "Florian Wirtz",
+    "title": "Florian Wirtz",
+    "photo": "/photos/wirtz.jpg",
+    "page": "https://en.wikipedia.org/wiki/Florian_Wirtz"
+  },
+  "kluivert": {
+    "name": "Patrick Kluivert",
+    "title": "Patrick Kluivert",
+    "photo": "/photos/kluivert.jpg",
+    "page": "https://en.wikipedia.org/wiki/Patrick_Kluivert"
+  },
+  "davids": {
+    "name": "Edgar Davids",
+    "title": "Edgar Davids",
+    "photo": "/photos/davids.jpg",
+    "page": "https://en.wikipedia.org/wiki/Edgar_Davids"
+  },
+  "seedorf": {
+    "name": "Clarence Seedorf",
+    "title": "Clarence Seedorf",
+    "photo": "/photos/seedorf.jpg",
+    "page": "https://en.wikipedia.org/wiki/Clarence_Seedorf"
+  },
+  "overmars": {
+    "name": "Marc Overmars",
+    "title": "Marc Overmars",
+    "photo": "/photos/overmars.jpg",
+    "page": "https://en.wikipedia.org/wiki/Marc_Overmars"
+  },
+  "van-der-sar": {
+    "name": "Edwin van der Sar",
+    "title": "Edwin van der Sar",
+    "photo": "/photos/van-der-sar.jpg",
+    "page": "https://en.wikipedia.org/wiki/Edwin_van_der_Sar"
+  },
+  "de-jong": {
+    "name": "Frenkie de Jong",
+    "title": "Frenkie de Jong",
+    "photo": "/photos/de-jong.jpg",
+    "page": "https://en.wikipedia.org/wiki/Frenkie_de_Jong"
+  },
+  "depay": {
+    "name": "Memphis Depay",
+    "title": "Memphis Depay",
+    "photo": "/photos/depay.jpg",
+    "page": "https://en.wikipedia.org/wiki/Memphis_Depay"
+  },
+  "gakpo": {
+    "name": "Cody Gakpo",
+    "title": "Cody Gakpo",
+    "photo": "/photos/gakpo.jpg",
+    "page": "https://en.wikipedia.org/wiki/Cody_Gakpo"
+  },
+  "dumfries": {
+    "name": "Denzel Dumfries",
+    "title": "Denzel Dumfries",
+    "photo": "/photos/dumfries.jpg",
+    "page": "https://en.wikipedia.org/wiki/Denzel_Dumfries"
+  },
+  "scholes": {
+    "name": "Paul Scholes",
+    "title": "Paul Scholes",
+    "photo": "/photos/scholes.jpg",
+    "page": "https://en.wikipedia.org/wiki/Paul_Scholes"
+  },
+  "terry": {
+    "name": "John Terry",
+    "title": "John Terry",
+    "photo": "/photos/terry.jpg",
+    "page": "https://en.wikipedia.org/wiki/John_Terry"
+  },
+  "rio-ferdinand": {
+    "name": "Rio Ferdinand",
+    "title": "Rio Ferdinand",
+    "photo": "/photos/rio-ferdinand.jpg",
+    "page": "https://en.wikipedia.org/wiki/Rio_Ferdinand"
+  },
+  "ashley-cole": {
+    "name": "Ashley Cole",
+    "title": "Ashley Cole",
+    "photo": "/photos/ashley-cole.jpg",
+    "page": "https://en.wikipedia.org/wiki/Ashley_Cole"
+  },
+  "foden": {
+    "name": "Phil Foden",
+    "title": "Phil Foden",
+    "photo": "/photos/foden.jpg",
+    "page": "https://en.wikipedia.org/wiki/Phil_Foden"
+  },
+  "sterling": {
+    "name": "Raheem Sterling",
+    "title": "Raheem Sterling",
+    "photo": "/photos/sterling.jpg",
+    "page": "https://en.wikipedia.org/wiki/Raheem_Sterling"
+  },
+  "rice": {
+    "name": "Declan Rice",
+    "title": "Declan Rice",
+    "photo": "/photos/rice.jpg",
+    "page": "https://en.wikipedia.org/wiki/Declan_Rice"
+  },
+  "pickford": {
+    "name": "Jordan Pickford",
+    "title": "Jordan Pickford",
+    "photo": "/photos/pickford.jpg",
+    "page": "https://en.wikipedia.org/wiki/Jordan_Pickford"
+  },
+  "dalglish": {
+    "name": "Kenny Dalglish",
+    "title": "Kenny Dalglish",
+    "photo": "/photos/dalglish.jpg",
+    "page": "https://en.wikipedia.org/wiki/Kenny_Dalglish"
+  },
+  "giggs": {
+    "name": "Ryan Giggs",
+    "title": "Ryan Giggs",
+    "photo": "/photos/giggs.jpg",
+    "page": "https://en.wikipedia.org/wiki/Ryan_Giggs"
+  },
+  "roy-keane": {
+    "name": "Roy Keane",
+    "title": "Roy Keane",
+    "photo": "/photos/roy-keane.jpg",
+    "page": "https://en.wikipedia.org/wiki/Roy_Keane"
+  },
+  "essien": {
+    "name": "Michael Essien",
+    "title": "Michael Essien",
+    "photo": "/photos/essien.jpg",
+    "page": "https://en.wikipedia.org/wiki/Michael_Essien"
+  },
+  "mikel": {
+    "name": "John Obi Mikel",
+    "title": "Mikel John Obi",
+    "photo": "/photos/mikel.jpg",
+    "page": "https://en.wikipedia.org/wiki/Mikel_John_Obi"
+  },
+  "osimhen": {
+    "name": "Victor Osimhen",
+    "title": "Victor Osimhen",
+    "photo": "/photos/osimhen.jpg",
+    "page": "https://en.wikipedia.org/wiki/Victor_Osimhen"
+  },
+  "aboutrika": {
+    "name": "Mohamed Aboutrika",
+    "title": "Mohamed Aboutrika",
+    "photo": "/photos/aboutrika.jpg",
+    "page": "https://en.wikipedia.org/wiki/Mohamed_Aboutrika"
+  },
+  "seydou-keita": {
+    "name": "Seydou Keïta",
+    "title": "Seydou Keita",
+    "photo": "/photos/seydou-keita.jpg",
+    "page": "https://en.wikipedia.org/wiki/Seydou_Keita"
+  },
+  "kolo-toure": {
+    "name": "Kolo Touré",
+    "title": "Kolo Touré",
+    "photo": "/photos/kolo-toure.jpg",
+    "page": "https://en.wikipedia.org/wiki/Kolo_Tour%C3%A9"
+  },
+  "gyan": {
+    "name": "Asamoah Gyan",
+    "title": "Asamoah Gyan",
+    "photo": "/photos/gyan.jpg",
+    "page": "https://en.wikipedia.org/wiki/Asamoah_Gyan"
+  },
+  "benni-mccarthy": {
+    "name": "Benni McCarthy",
+    "title": "Benni McCarthy",
+    "photo": "/photos/benni-mccarthy.jpg",
+    "page": "https://en.wikipedia.org/wiki/Benni_McCarthy"
+  },
+  "kalou": {
+    "name": "Salomon Kalou",
+    "title": "Salomon Kalou",
+    "photo": "/photos/kalou.jpg",
+    "page": "https://en.wikipedia.org/wiki/Salomon_Kalou"
+  },
+  "aubameyang": {
+    "name": "Pierre-Emerick Aubameyang",
+    "title": "Pierre-Emerick Aubameyang",
+    "photo": "/photos/aubameyang.jpg",
+    "page": "https://en.wikipedia.org/wiki/Pierre-Emerick_Aubameyang"
+  },
+  "ziyech": {
+    "name": "Hakim Ziyech",
+    "title": "Hakim Ziyech",
+    "photo": "/photos/ziyech.jpg",
+    "page": "https://en.wikipedia.org/wiki/Hakim_Ziyech"
+  },
+  "bounou": {
+    "name": "Yassine Bounou",
+    "title": "Yassine Bounou",
+    "photo": "/photos/bounou.jpg",
+    "page": "https://en.wikipedia.org/wiki/Yassine_Bounou"
+  },
+  "oshoala": {
+    "name": "Asisat Oshoala",
+    "title": "Asisat Oshoala",
+    "photo": "/photos/oshoala.jpg",
+    "page": "https://en.wikipedia.org/wiki/Asisat_Oshoala"
+  },
+  "rakitic": {
+    "name": "Ivan Rakitić",
+    "title": "Ivan Rakitić",
+    "photo": "/photos/rakitic.jpg",
+    "page": "https://en.wikipedia.org/wiki/Ivan_Rakiti%C4%87"
+  },
+  "suker": {
+    "name": "Davor Šuker",
+    "title": "Davor Šuker",
+    "photo": "/photos/suker.jpg",
+    "page": "https://en.wikipedia.org/wiki/Davor_%C5%A0uker"
+  },
+  "mandzukic": {
+    "name": "Mario Mandžukić",
+    "title": "Mario Mandžukić",
+    "photo": "/photos/mandzukic.jpg",
+    "page": "https://en.wikipedia.org/wiki/Mario_Mand%C5%BEuki%C4%87"
+  },
+  "gvardiol": {
+    "name": "Joško Gvardiol",
+    "title": "Joško Gvardiol",
+    "photo": "/photos/gvardiol.jpg",
+    "page": "https://en.wikipedia.org/wiki/Jo%C5%A1ko_Gvardiol"
+  },
+  "vidic": {
+    "name": "Nemanja Vidić",
+    "title": "Nemanja Vidić",
+    "photo": "/photos/vidic.jpg",
+    "page": "https://en.wikipedia.org/wiki/Nemanja_Vidi%C4%87"
+  },
+  "stankovic": {
+    "name": "Dejan Stanković",
+    "title": "Dejan Stanković",
+    "photo": "/photos/stankovic.jpg",
+    "page": "https://en.wikipedia.org/wiki/Dejan_Stankovi%C4%87"
+  },
+  "mitrovic": {
+    "name": "Aleksandar Mitrović",
+    "title": "Aleksandar Mitrović",
+    "photo": "/photos/mitrovic.jpg",
+    "page": "https://en.wikipedia.org/wiki/Aleksandar_Mitrovi%C4%87"
+  },
+  "boniek": {
+    "name": "Zbigniew Boniek",
+    "title": "Zbigniew Boniek",
+    "photo": "/photos/boniek.jpg",
+    "page": "https://en.wikipedia.org/wiki/Zbigniew_Boniek"
+  },
+  "szczesny": {
+    "name": "Wojciech Szczęsny",
+    "title": "Wojciech Szczęsny",
+    "photo": "/photos/szczesny.png",
+    "page": "https://en.wikipedia.org/wiki/Wojciech_Szcz%C4%99sny"
+  },
+  "zielinski": {
+    "name": "Piotr Zieliński",
+    "title": "Piotr Zieliński",
+    "photo": "/photos/zielinski.jpg",
+    "page": "https://en.wikipedia.org/wiki/Piotr_Zieli%C5%84ski"
+  },
+  "cech": {
+    "name": "Petr Čech",
+    "title": "Petr Čech",
+    "photo": "/photos/cech.jpg",
+    "page": "https://en.wikipedia.org/wiki/Petr_%C4%8Cech"
+  },
+  "rosicky": {
+    "name": "Tomáš Rosický",
+    "title": "Tomáš Rosický",
+    "photo": "/photos/rosicky.jpg",
+    "page": "https://en.wikipedia.org/wiki/Tom%C3%A1%C5%A1_Rosick%C3%BD"
+  },
+  "larsson": {
+    "name": "Henrik Larsson",
+    "title": "Henrik Larsson",
+    "photo": "/photos/larsson.jpg",
+    "page": "https://en.wikipedia.org/wiki/Henrik_Larsson"
+  },
+  "ljungberg": {
+    "name": "Freddie Ljungberg",
+    "title": "Freddie Ljungberg",
+    "photo": "/photos/ljungberg.jpg",
+    "page": "https://en.wikipedia.org/wiki/Freddie_Ljungberg"
+  },
+  "laudrup": {
+    "name": "Michael Laudrup",
+    "title": "Michael Laudrup",
+    "photo": "/photos/laudrup.jpg",
+    "page": "https://en.wikipedia.org/wiki/Michael_Laudrup"
+  },
+  "eriksen": {
+    "name": "Christian Eriksen",
+    "title": "Christian Eriksen",
+    "photo": "/photos/eriksen.jpg",
+    "page": "https://en.wikipedia.org/wiki/Christian_Eriksen"
+  },
+  "odegaard": {
+    "name": "Martin Ødegaard",
+    "title": "Martin Ødegaard",
+    "photo": "/photos/odegaard.jpg",
+    "page": "https://en.wikipedia.org/wiki/Martin_%C3%98degaard"
+  },
+  "solskjaer": {
+    "name": "Ole Gunnar Solskjær",
+    "title": "Ole Gunnar Solskjær",
+    "photo": "/photos/solskjaer.jpg",
+    "page": "https://en.wikipedia.org/wiki/Ole_Gunnar_Solskj%C3%A6r"
+  },
+  "kompany": {
+    "name": "Vincent Kompany",
+    "title": "Vincent Kompany",
+    "photo": "/photos/kompany.jpg",
+    "page": "https://en.wikipedia.org/wiki/Vincent_Kompany"
+  },
+  "mertens": {
+    "name": "Dries Mertens",
+    "title": "Dries Mertens",
+    "photo": "/photos/mertens.jpg",
+    "page": "https://en.wikipedia.org/wiki/Dries_Mertens"
+  },
+  "doku": {
+    "name": "Jérémy Doku",
+    "title": "Jérémy Doku",
+    "photo": "/photos/doku.jpg",
+    "page": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%A9my_Doku"
+  },
+  "arshavin": {
+    "name": "Andrey Arshavin",
+    "title": "Andrey Arshavin",
+    "photo": "/photos/arshavin.jpg",
+    "page": "https://en.wikipedia.org/wiki/Andrey_Arshavin"
+  },
+  "nakata": {
+    "name": "Hidetoshi Nakata",
+    "title": "Hidetoshi Nakata",
+    "photo": "/photos/nakata.jpg",
+    "page": "https://en.wikipedia.org/wiki/Hidetoshi_Nakata"
+  },
+  "honda": {
+    "name": "Keisuke Honda",
+    "title": "Keisuke Honda",
+    "photo": "/photos/honda.jpg",
+    "page": "https://en.wikipedia.org/wiki/Keisuke_Honda"
   }
 }
