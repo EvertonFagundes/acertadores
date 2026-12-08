@@ -41,7 +41,7 @@ O anfitrião pode trocar o modo no lobby, antes do sorteio. A mecânica, o sorte
 - Reconexão automática ao atualizar a página.
 - Som discreto, confete no acerto, layout responsivo e tema de campo de futebol.
 - Banco com **330 jogadores** e aliases para aceitar palpites como “Messi”, “CR7” ou “Fenômeno”.
-- **Revelação com foto**: no fim da partida, o jogador secreto aparece com nome, país, posição, época e uma foto.
+- **Revelação com foto**: no fim da partida, o jogador secreto aparece com nome, país, posição, época e uma foto local (todos os 330 jogadores têm foto).
 - Sem banco de dados: o estado das salas fica em memória no servidor.
 
 ## Rodar em qualquer lugar

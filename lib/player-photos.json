@@ -983,6 +983,12 @@
     "photo": "/photos/juninho-pernambucano.jpg",
     "page": "https://en.wikipedia.org/wiki/Juninho_Pernambucano"
   },
+  "adriano": {
+    "name": "Adriano Imperador",
+    "title": "Adriano (footballer, born February 1982)",
+    "photo": "/photos/adriano.jpg",
+    "page": "https://en.wikipedia.org/wiki/Adriano_(footballer%2C_born_February_1982)"
+  },
   "robinho": {
     "name": "Robinho",
     "title": "Robinho",
@@ -1060,6 +1066,12 @@
     "title": "Debinha",
     "photo": "/photos/debinha.jpg",
     "page": "https://en.wikipedia.org/wiki/Debinha"
+  },
+  "formiga": {
+    "name": "Formiga",
+    "title": "Formiga (footballer, born 1978)",
+    "photo": "/photos/formiga.png",
+    "page": "https://en.wikipedia.org/wiki/Formiga_(footballer%2C_born_1978)"
   },
   "veron": {
     "name": "Juan Sebastián Verón",
@@ -1258,6 +1270,12 @@
     "title": "Isco",
     "photo": "/photos/isco.jpg",
     "page": "https://en.wikipedia.org/wiki/Isco"
+  },
+  "koke": {
+    "name": "Koke",
+    "title": "Koke (footballer, born 1992)",
+    "photo": "/photos/koke.jpg",
+    "page": "https://en.wikipedia.org/wiki/Koke_(footballer%2C_born_1992)"
   },
   "de-gea": {
     "name": "David de Gea",
@@ -1822,5 +1840,143 @@
     "title": "Keisuke Honda",
     "photo": "/photos/honda.jpg",
     "page": "https://en.wikipedia.org/wiki/Keisuke_Honda"
+  },
+  "park": {
+    "name": "Park Ji-sung",
+    "title": "Park Ji-sung",
+    "photo": "/photos/park.jpg",
+    "page": "https://en.wikipedia.org/wiki/Park_Ji-sung"
+  },
+  "kubo": {
+    "name": "Takefusa Kubo",
+    "title": "Takefusa Kubo",
+    "photo": "/photos/kubo.jpg",
+    "page": "https://en.wikipedia.org/wiki/Takefusa_Kubo"
+  },
+  "rafa-marquez": {
+    "name": "Rafael Márquez",
+    "title": "Rafael Márquez",
+    "photo": "/photos/rafa-marquez.jpg",
+    "page": "https://en.wikipedia.org/wiki/Rafael_M%C3%A1rquez"
+  },
+  "blanco": {
+    "name": "Cuauhtémoc Blanco",
+    "title": "Cuauhtémoc Blanco",
+    "photo": "/photos/blanco.jpg",
+    "page": "https://en.wikipedia.org/wiki/Cuauht%C3%A9moc_Blanco"
+  },
+  "ochoa": {
+    "name": "Guillermo Ochoa",
+    "title": "Guillermo Ochoa",
+    "photo": "/photos/ochoa.jpg",
+    "page": "https://en.wikipedia.org/wiki/Guillermo_Ochoa"
+  },
+  "dempsey": {
+    "name": "Clint Dempsey",
+    "title": "Clint Dempsey",
+    "photo": "/photos/dempsey.jpg",
+    "page": "https://en.wikipedia.org/wiki/Clint_Dempsey"
+  },
+  "howard": {
+    "name": "Tim Howard",
+    "title": "Tim Howard",
+    "photo": "/photos/howard.jpg",
+    "page": "https://en.wikipedia.org/wiki/Tim_Howard"
+  },
+  "morgan": {
+    "name": "Alex Morgan",
+    "title": "Alex Morgan",
+    "photo": "/photos/morgan.jpg",
+    "page": "https://en.wikipedia.org/wiki/Alex_Morgan"
+  },
+  "lloyd": {
+    "name": "Carli Lloyd",
+    "title": "Carli Lloyd",
+    "photo": "/photos/lloyd.jpg",
+    "page": "https://en.wikipedia.org/wiki/Carli_Lloyd"
+  },
+  "solo": {
+    "name": "Hope Solo",
+    "title": "Hope Solo",
+    "photo": "/photos/solo.jpg",
+    "page": "https://en.wikipedia.org/wiki/Hope_Solo"
+  },
+  "vidal": {
+    "name": "Arturo Vidal",
+    "title": "Arturo Vidal",
+    "photo": "/photos/vidal.jpg",
+    "page": "https://en.wikipedia.org/wiki/Arturo_Vidal"
+  },
+  "cuadrado": {
+    "name": "Juan Cuadrado",
+    "title": "Juan Cuadrado",
+    "photo": "/photos/cuadrado.jpg",
+    "page": "https://en.wikipedia.org/wiki/Juan_Cuadrado"
+  },
+  "pizarro": {
+    "name": "Claudio Pizarro",
+    "title": "Claudio Pizarro",
+    "photo": "/photos/pizarro.jpg",
+    "page": "https://en.wikipedia.org/wiki/Claudio_Pizarro"
+  },
+  "guerrero": {
+    "name": "Paolo Guerrero",
+    "title": "Paolo Guerrero",
+    "photo": "/photos/guerrero.jpg",
+    "page": "https://en.wikipedia.org/wiki/Paolo_Guerrero"
+  },
+  "cubillas": {
+    "name": "Teófilo Cubillas",
+    "title": "Teófilo Cubillas",
+    "photo": "/photos/cubillas.jpg",
+    "page": "https://en.wikipedia.org/wiki/Te%C3%B3filo_Cubillas"
+  },
+  "chilavert": {
+    "name": "José Luis Chilavert",
+    "title": "José Luis Chilavert",
+    "photo": "/photos/chilavert.jpg",
+    "page": "https://en.wikipedia.org/wiki/Jos%C3%A9_Luis_Chilavert"
+  },
+  "santa-cruz": {
+    "name": "Roque Santa Cruz",
+    "title": "Roque Santa Cruz",
+    "photo": "/photos/santa-cruz.jpg",
+    "page": "https://en.wikipedia.org/wiki/Roque_Santa_Cruz"
+  },
+  "valencia": {
+    "name": "Antonio Valencia",
+    "title": "Antonio Valencia",
+    "photo": "/photos/valencia.jpg",
+    "page": "https://en.wikipedia.org/wiki/Antonio_Valencia"
+  },
+  "cahill": {
+    "name": "Tim Cahill",
+    "title": "Tim Cahill",
+    "photo": "/photos/cahill.jpg",
+    "page": "https://en.wikipedia.org/wiki/Tim_Cahill"
+  },
+  "kewell": {
+    "name": "Harry Kewell",
+    "title": "Harry Kewell",
+    "photo": "/photos/kewell.jpg",
+    "page": "https://en.wikipedia.org/wiki/Harry_Kewell"
+  },
+  "hakan-sukur": {
+    "name": "Hakan Şükür",
+    "title": "Hakan Şükür",
+    "photo": "/photos/hakan-sukur.jpg",
+    "page": "https://en.wikipedia.org/wiki/Hakan_%C5%9E%C3%BCk%C3%BCr"
+  },
+  "rustu": {
+    "name": "Rüştü Reçber",
+    "title": "Rüştü Reçber",
+    "photo": "/photos/rustu.jpg",
+    "page": "https://en.wikipedia.org/wiki/R%C3%BC%C5%9Ft%C3%BC_Re%C3%A7ber"
+  },
+  "arda-turan": {
+    "name": "Arda Turan",
+    "title": "Arda Turan",
+    "photo": "/photos/arda-turan.webp",
+    "page": "https://en.wikipedia.org/wiki/Arda_Turan"
   }
 }
