@@ -145,6 +145,7 @@
           <span id="game-mode" class="mode-chip online">🌐 Online</span>
           <span class="room-chip">Sala <strong id="game-code">-----</strong></span>
           <span class="round-chip">Rodada <strong id="game-round">1</strong></span>
+          <button id="give-up" class="btn btn-ghost btn-sm give-up-btn" type="button" hidden>Desistir</button>
           <button id="sound-toggle" class="icon-btn" type="button" title="Ligar/desligar som" aria-label="Ligar ou desligar som">🔊</button>
           <button id="game-leave" class="btn btn-ghost btn-sm" type="button">Sair</button>
         </div>
@@ -167,6 +168,16 @@
           <div id="role-banner" class="role-banner"></div>
           <div id="secret-card" class="secret-card" hidden></div>
           <div id="turn-banner" class="turn-banner"></div>
+
+          <div id="hint-card" class="panel hint-card" hidden>
+            <div class="hint-head">
+              <h2><span aria-hidden="true">💡</span> Dicas</h2>
+              <span id="hint-count" class="count-pill">0/4</span>
+            </div>
+            <ul id="hint-list" class="hint-list"></ul>
+            <button id="hint-btn" class="btn btn-soft btn-sm" type="button" hidden>Pedir dica</button>
+            <p id="hint-note" class="hint-note muted small"></p>
+          </div>
 
           <div id="action-panel" class="action-panel"></div>
 
@@ -223,6 +234,13 @@
         <div>
           <h3>Adivinhe e vença</h3>
           <p>Depois da resposta, quem perguntou pode tentar adivinhar o jogador ou passar a vez. Se errar, a vez passa. Se acertar, ganha a partida!</p>
+        </div>
+      </div>
+      <div class="rule-step">
+        <span class="rule-num">5</span>
+        <div>
+          <h3>Dicas e desistência</h3>
+          <p>Sem ideia? Na sua vez, troque a pergunta por uma <strong>dica</strong> — cada jogador pode pedir uma por partida. Se a mesa travar, o anfitrião toca em <strong>Desistir</strong> para revelar o jogador secreto e encerrar a rodada.</p>
         </div>
       </div>
       <div class="tip-box">

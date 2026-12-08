@@ -217,7 +217,58 @@ async function main() {
     'rematch starts',
   );
 
-  console.log('✅ Simulação completa: lobby, sorteio, pergunta, respostas, erro, acerto e revanche.');
+  const rematchCurrent = clients.find((client) => client.state.isCurrent);
+  assert.ok(rematchCurrent, 'rematch should have a current player');
+
+  const notCurrent = clients.find((client) => client !== rematchCurrent);
+  notCurrent.errors.length = 0;
+  notCurrent.socket.emit('request_hint');
+  await waitFor(() => notCurrent.errors.length > 0, 'only the current player can request a hint');
+
+  rematchCurrent.socket.emit('request_hint');
+  await waitFor(
+    () => clients.every((client) => client.state.hints.length === 1 && client.state.phase === 'guess'),
+    'hint revealed to the whole table',
+  );
+
+  const revealedHint = clients[0].state.hints[0];
+  assert.ok(
+    ['País', 'Posição', 'Época', 'Inicial'].includes(revealedHint.label),
+    'hint should have a known label',
+  );
+  assert.ok(revealedHint.value, 'hint should carry a value');
+  assert.equal(rematchCurrent.state.usedHint, true, 'requester spends the hint');
+  assert.equal(notCurrent.state.usedHint, false, 'other players keep their hint');
+  assert.equal(clients[0].state.hintsLeft, 3, 'there should be three hints left');
+  assert.ok(
+    clients.every((client) => client.state.history.some((entry) => entry.type === 'hint')),
+    'hint should be recorded in history',
+  );
+
+  const nonHost = clients.find((client) => !client.state.isHost);
+  nonHost.errors.length = 0;
+  nonHost.socket.emit('give_up');
+  await waitFor(() => nonHost.errors.length > 0, 'only the host can give up');
+
+  host.socket.emit('give_up');
+  await waitFor(
+    () => clients.every((client) => client.state.status === 'finished' && !client.state.winnerId),
+    'host gives up and reveals the secret',
+  );
+
+  for (const client of clients) {
+    assert.equal(client.state.finishedReason, 'give_up', 'finish reason should be give up');
+    assert.ok(client.state.secret?.name, 'secret is revealed after giving up');
+    assert.ok(
+      client.state.history.some((entry) => entry.type === 'system' && entry.tone === 'reveal'),
+      'give up should be recorded in the table',
+    );
+    if (client.state.photo) {
+      assert.match(client.state.photo.url, /^\/photos\/[\w-]+\.(jpg|png|webp)$/);
+    }
+  }
+
+  console.log('✅ Simulação completa: lobby, sorteio, pergunta, respostas, erro, acerto, revanche, dicas e desistência.');
   console.log(`   Sala: ${created.code} | Segredo testado: ${secretName}`);
 }
 

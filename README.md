@@ -18,6 +18,8 @@ Jogo online multiplayer de perguntas de **sim ou não**. Um jogador de futebol �
    - Acertou? Ganha a partida.
    - Errou? A vez passa para o próximo.
 6. Se ninguém acertar, a rodada continua com perguntas até alguém cravar.
+7. Sem ideia? Na sua vez, troque a pergunta por uma **dica** (cada jogador tem direito a uma por partida): país, posição, época e a inicial do nome são liberadas uma a uma.
+8. Se a mesa travar, o anfitrião pode tocar em **Desistir** para revelar o jogador secreto e encerrar a rodada sem vencedor.
 
 ## Modos de jogo
 
@@ -32,6 +34,8 @@ O anfitrião pode trocar o modo no lobby, antes do sorteio. A mecânica, o sorte
 - Convite rápido por link, código ou WhatsApp.
 - Modo online e modo presencial, com troca pelo anfitrião no lobby.
 - Sorteio aleatório de Guardião e de jogador secreto.
+- **Dicas progressivas**: país, posição, época e inicial do nome — cada jogador pode trocar a própria pergunta por uma dica.
+- **Desistência**: o anfitrião encerra a rodada e revela o jogador secreto quando a mesa trava.
 - Histórico da mesa com perguntas, respostas e palpites.
 - Painel privado do Guardião com país, posição e época do jogador secreto.
 - Reconexão automática ao atualizar a página.

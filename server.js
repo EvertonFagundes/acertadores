@@ -141,6 +141,23 @@ function secretPayload(footballer) {
   };
 }
 
+function buildHintPlan(footballer) {
+  if (!footballer) return [];
+  const letters = footballer.name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^A-Za-z]/g, '');
+  return [
+    { label: 'País', value: footballer.country },
+    { label: 'Posição', value: footballer.position },
+    { label: 'Época', value: footballer.era },
+    {
+      label: 'Inicial',
+      value: `${(letters[0] || '?').toUpperCase()} — nome com ${letters.length} letras`,
+    },
+  ];
+}
+
 function buildState(room, viewer) {
   const currentId = currentPlayerId(room);
   const oracle = playerById(room, room.oracleId);
@@ -184,6 +201,20 @@ function buildState(room, viewer) {
     lastAnswer: room.lastAnswer,
     secret: canSeeSecret ? secretPayload(room.secret) : null,
     photo: revealSecret ? getPlayerPhoto(room.secret.id) : null,
+    hints: (room.hintsRevealed || []).map((hint) => ({
+      label: hint.label,
+      value: hint.value,
+      byName: hint.byName,
+    })),
+    hintsTotal: (room.hintPlan || []).length,
+    hintsLeft: Math.max(0, (room.hintPlan || []).length - (room.hintsRevealed || []).length),
+    usedHint: viewer.usedHint === true,
+    canRequestHint: room.status === 'playing'
+      && room.phase === 'asking'
+      && viewer.id === currentId
+      && viewer.usedHint !== true
+      && (room.hintsRevealed || []).length < (room.hintPlan || []).length,
+    finishedReason: room.finishedReason || null,
     minPlayers: 2,
     maxPlayers: MAX_PLAYERS,
   };
@@ -237,7 +268,11 @@ function startRound(room) {
   room.pending = null;
   room.lastAnswer = null;
   room.winnerId = null;
+  room.finishedReason = null;
   room.history = [];
+  room.hintsRevealed = [];
+  room.hintPlan = buildHintPlan(room.secret);
+  for (const player of room.players) player.usedHint = false;
 
   addSystem(room, `🎲 Sorteio feito: ${oracle.name} é o Guardião do Segredo.`, 'highlight');
   addSystem(
@@ -269,6 +304,10 @@ function resetToLobby(room, message) {
   room.pending = null;
   room.lastAnswer = null;
   room.winnerId = null;
+  room.finishedReason = null;
+  room.hintsRevealed = [];
+  room.hintPlan = [];
+  for (const player of room.players) player.usedHint = false;
   room.history = [];
   if (message) addSystem(room, message);
 }
@@ -377,6 +416,9 @@ io.on('connection', (socket) => {
         pending: null,
         lastAnswer: null,
         winnerId: null,
+        finishedReason: null,
+        hintsRevealed: [],
+        hintPlan: [],
         history: [],
         createdAt: Date.now(),
         updatedAt: Date.now(),
@@ -570,6 +612,61 @@ io.on('connection', (socket) => {
     broadcast(room);
   });
 
+  socket.on('request_hint', () => {
+    const { room, player } = context(socket);
+    if (!room || !player) return;
+    if (room.status !== 'playing') return sendError(socket, 'A partida não está em andamento.');
+    if (room.phase !== 'asking') return sendError(socket, 'Peça a dica antes de fazer sua pergunta.');
+    if (currentPlayerId(room) !== player.id) return sendError(socket, 'Só o jogador da vez pode pedir dica.');
+    if (player.usedHint) return sendError(socket, 'Você já usou sua dica nesta partida.');
+
+    const plan = room.hintPlan || [];
+    if (room.hintsRevealed.length >= plan.length) {
+      return sendError(socket, 'Todas as dicas desta partida já foram reveladas.');
+    }
+
+    const hint = plan[room.hintsRevealed.length];
+    room.hintsRevealed.push({ ...hint, byName: player.name });
+    player.usedHint = true;
+
+    addHistory(room, {
+      type: 'hint',
+      playerId: player.id,
+      playerName: player.name,
+      label: hint.label,
+      value: hint.value,
+      round: room.round,
+    });
+    addSystem(room, `💡 ${player.name} pediu uma dica: ${hint.label} — ${hint.value}.`, 'hint');
+
+    room.lastAnswer = null;
+    room.pending = null;
+    room.phase = 'guess';
+    broadcast(room);
+  });
+
+  socket.on('give_up', () => {
+    const { room, player } = context(socket);
+    if (!room || !player) return;
+    if (room.status !== 'playing' || !room.secret) {
+      return sendError(socket, 'A partida não está em andamento.');
+    }
+    if (room.hostId !== player.id) return sendError(socket, 'Só o anfitrião pode encerrar a partida.');
+
+    room.status = 'finished';
+    room.phase = null;
+    room.pending = null;
+    room.lastAnswer = null;
+    room.winnerId = null;
+    room.finishedReason = 'give_up';
+    addSystem(
+      room,
+      `🙈 ${player.name} encerrou a partida: a mesa desistiu. O jogador secreto era ${room.secret.name}.`,
+      'reveal',
+    );
+    broadcast(room);
+  });
+
   socket.on('make_guess', (payload = {}) => {
     const { room, player } = context(socket);
     if (!room || !player) return;
@@ -603,6 +700,7 @@ io.on('connection', (socket) => {
       room.pending = null;
       room.lastAnswer = null;
       room.winnerId = player.id;
+      room.finishedReason = 'guess';
       addSystem(room, `🏆 ${player.name} acertou! O jogador secreto era ${room.secret.name}.`, 'win');
       broadcast(room);
       return;

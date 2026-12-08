@@ -557,9 +557,9 @@
       if (state.isCurrent) {
         kicker = 'Sua chance';
         title = presencial ? 'Palpite em voz alta' : 'Adivinhe o jogador secreto…';
-        subtitle = presencial
-          ? 'Fale o nome e registre aqui — ou passe a vez.'
-          : 'Use a resposta para tentar acertar ou passe a vez.';
+        subtitle = state.lastAnswer
+          ? (presencial ? 'Fale o nome e registre aqui — ou passe a vez.' : 'Use a resposta para tentar acertar ou passe a vez.')
+          : (presencial ? 'A dica está na mesa: arrisque em voz alta ou passe a vez.' : 'A dica está na mesa: tente adivinhar ou passe a vez.');
       } else {
         kicker = `Vez de ${current}`;
         title = `${current} está decidindo…`;
@@ -573,6 +573,53 @@
       <h2>${esc(title)}</h2>
       <p>${esc(subtitle)}</p>
     `;
+  }
+
+  function renderHints(state) {
+    const card = $('#hint-card');
+
+    if (state.status !== 'playing') {
+      card.hidden = true;
+      return;
+    }
+
+    card.hidden = false;
+    const hints = state.hints || [];
+    const total = state.hintsTotal || 0;
+    $('#hint-count').textContent = `${hints.length}/${total}`;
+
+    $('#hint-list').innerHTML = hints.length
+      ? hints.map((hint) => `
+          <li class="hint-item">
+            <strong>${esc(hint.label)}</strong>
+            <span>${esc(hint.value)}</span>
+          </li>
+        `).join('')
+      : '<li class="hint-empty">Nenhuma dica revelada ainda. Peça a sua na sua vez.</li>';
+
+    const button = $('#hint-btn');
+    const note = $('#hint-note');
+    const canAsk = Boolean(state.canRequestHint);
+    const waitingTurn = state.isCurrent && state.phase === 'asking';
+
+    button.hidden = total === 0 || (state.hintsLeft || 0) <= 0 || state.usedHint === true;
+    button.disabled = !canAsk;
+
+    if (!total) {
+      note.textContent = '';
+    } else if ((state.hintsLeft || 0) <= 0) {
+      note.textContent = 'Todas as dicas desta partida já foram reveladas.';
+    } else if (state.usedHint) {
+      note.textContent = 'Você já usou sua dica nesta partida.';
+    } else if (canAsk) {
+      note.textContent = 'Troque sua pergunta por uma dica sobre o jogador secreto.';
+    } else if (waitingTurn) {
+      note.textContent = 'Aguarde: a dica é pedida antes da pergunta.';
+    } else if (state.phase === 'guess') {
+      note.textContent = 'Nesta rodada a etapa de pergunta já passou.';
+    } else {
+      note.textContent = 'Peça dica na sua vez, antes de fazer a pergunta.';
+    }
   }
 
   function answerChipHtml(answer) {
@@ -602,6 +649,20 @@
             ${waiting ? `<span class="entry-answer">${waiting}</span>` : ''}
           </div>
           <p class="entry-question">${esc(entry.text)}</p>
+        </div>
+      `;
+    }
+
+    if (entry.type === 'hint') {
+      return `
+        <div class="entry entry-hint">
+          <div class="entry-meta">
+            ${avatarHtml(entry.playerName, true)}
+            <span class="entry-name">${esc(entry.playerName)}</span>
+            <span class="entry-round">R${esc(entry.round || 1)}</span>
+            <span>pediu uma dica</span>
+          </div>
+          <p class="hint-line"><strong>${esc(entry.label)}</strong>${esc(entry.value)}</p>
         </div>
       `;
     }
@@ -649,13 +710,16 @@
     const presencial = state.mode === 'presencial';
 
     if (state.status === 'finished') {
+      const gaveUp = !state.winnerId;
       const winner = state.winnerName || 'Alguém';
-      const isWinner = state.winnerId === state.yourId;
+      const isWinner = !gaveUp && state.winnerId === state.yourId;
       return `
         <div class="action-card finished-card">
-          <div class="trophy" aria-hidden="true">🏆</div>
-          <h3>${esc(winner)} acertou!</h3>
-          <p>${isWinner ? 'Mandou muito bem!' : 'Fica para a próxima.'}</p>
+          <div class="trophy" aria-hidden="true">${gaveUp ? '🙈' : '🏆'}</div>
+          <h3>${gaveUp ? 'Ninguém acertou…' : `${esc(winner)} acertou!`}</h3>
+          <p>${gaveUp
+            ? `A mesa desistiu. O jogador secreto era <strong>${esc(state.secret?.name || '…')}</strong>.`
+            : (isWinner ? 'Mandou muito bem!' : 'Fica para a próxima.')}</p>
           ${state.isHost
             ? `<div class="finished-actions">
                 <button class="btn btn-primary" type="button" data-action="play-again">Nova partida</button>
@@ -746,6 +810,16 @@
     if (state.phase === 'guess') {
       const answer = state.lastAnswer?.answer;
       const question = state.lastAnswer?.text || '';
+      const answerBlock = answer
+        ? `<div class="last-answer">
+            <span>A resposta foi</span>
+            ${answer === 'sim' ? '<span class="answer-chip sim">✓ sim</span>' : '<span class="answer-chip nao">✕ não</span>'}
+            ${question ? `<span>para “${esc(question)}”</span>` : ''}
+          </div>`
+        : `<div class="last-answer hint-answer">
+            <span>💡 Dica revelada</span>
+            <span>Confira o painel de dicas antes de arriscar.</span>
+          </div>`;
 
       if (state.isCurrent) {
         return `
@@ -755,11 +829,7 @@
               ? 'Fale o palpite em voz alta e registre aqui — ou passe a vez.'
               : 'Você pode tentar adivinhar o jogador secreto ou passar a vez.'}</p>
             <div class="guess-box">
-              <div class="last-answer">
-                <span>A resposta foi</span>
-                ${answer === 'sim' ? '<span class="answer-chip sim">✓ sim</span>' : '<span class="answer-chip nao">✕ não</span>'}
-                ${question ? `<span>para “${esc(question)}”</span>` : ''}
-              </div>
+              ${answerBlock}
               <form class="guess-form" id="guess-form" autocomplete="off">
                 <input id="guess-input" type="text" list="player-names" maxlength="60" placeholder="Digite o nome do jogador…" required>
                 <div class="guess-actions">
@@ -777,11 +847,7 @@
           <h3>Decisão na mesa</h3>
           <p class="action-sub">${esc(state.currentPlayerName || 'O acertador da vez')} está decidindo se adivinha ou passa a vez.</p>
           <div class="guess-box">
-            <div class="last-answer">
-              <span>A resposta foi</span>
-              ${answer === 'sim' ? '<span class="answer-chip sim">✓ sim</span>' : '<span class="answer-chip nao">✕ não</span>'}
-              ${question ? `<span>para “${esc(question)}”</span>` : ''}
-            </div>
+            ${answerBlock}
           </div>
           <div class="wait-box">
             <span class="wait-dots"><span></span><span></span><span></span></span>
@@ -900,10 +966,12 @@
     $('#game-mode').textContent = mode === 'presencial' ? '🏟️ Presencial' : '🌐 Online';
     $('#game-mode').className = `mode-chip ${mode}`;
     $('#game-count').textContent = `${state.players.length}/${state.maxPlayers}`;
+    $('#give-up').hidden = !(state.isHost && state.status === 'playing');
     renderPlayers($('#game-player-list'), state, true);
     renderRoleBanner(state);
     renderSecret(state);
     renderTurnBanner(state);
+    renderHints(state);
     renderHistory(state);
     renderAction(state);
   }
@@ -917,7 +985,9 @@
       mode: state.mode || 'online',
       currentPlayerId: state.currentPlayerId,
       winnerId: state.winnerId,
-      round: state.round,
+      finishedReason: state.finishedReason || null,
+      hints: state.hints?.length || 0,
+      usedHint: state.usedHint === true,
       pendingText: state.pending?.text || null,
       lastAnswer: state.lastAnswer?.answer || null,
     };
@@ -934,9 +1004,24 @@
       toast(next.mode === 'presencial' ? 'Modo presencial ativado.' : 'Modo online ativado.', 'info');
     }
 
+    const hintsBefore = prev.hints || 0;
+    const hintsAfter = next.hints?.length || 0;
+    if (next.status === 'playing' && hintsAfter > hintsBefore) {
+      const lastHint = next.hints[hintsAfter - 1];
+      if (lastHint) toast(`💡 Dica: ${lastHint.label} — ${lastHint.value}`, 'info');
+      sfx('answer');
+    }
+
     if (prev.status !== 'finished' && next.status === 'finished' && next.winnerId) {
       sfx('win');
       burstConfetti();
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      return;
+    }
+
+    if (prev.status !== 'finished' && next.status === 'finished' && !next.winnerId) {
       requestAnimationFrame(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
@@ -1145,6 +1230,28 @@
 
   $('#start-game').addEventListener('click', () => {
     socket.emit('start_game');
+  });
+
+  $('#hint-btn').addEventListener('click', () => {
+    const button = $('#hint-btn');
+    if (button.disabled) return;
+    button.disabled = true;
+    socket.emit('request_hint');
+  });
+
+  $('#give-up').addEventListener('click', () => {
+    openModal('Desistir da partida?', `
+      <p>Isso encerra a partida agora e revela o jogador secreto para todos. Ninguém vence esta rodada.</p>
+      <div class="modal-actions">
+        <button class="btn btn-soft" type="button" data-close-modal>Continuar jogando</button>
+        <button class="btn btn-danger" type="button" id="confirm-give-up">Desistir e revelar</button>
+      </div>
+    `);
+    $('#confirm-give-up')?.addEventListener('click', () => {
+      closeModal();
+      socket.emit('give_up');
+    });
+    $$('[data-close-modal]').forEach((button) => button.addEventListener('click', closeModal));
   });
 
   $('#copy-code').addEventListener('click', () => {
